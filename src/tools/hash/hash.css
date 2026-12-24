@@ -1,17 +1,18 @@
 .hash-tool { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
-.hash-tool .warning { margin-top: 12px; }
+.hash-tool .warning, .hash-tool .hash-match { margin: 12px 0 0; }
 
-.hash-digests { margin: 0 0 30px; }
+.hash-digests { display: block; margin: 0 0 30px; }
 .hash-digests > div {
   display: grid;
   grid-template-columns: 100px 1fr;
   gap: 12px;
   align-items: center;
-  border-bottom: 1px solid var(--line);
+  margin: 0;
   padding: 18px 0;
 }
-.hash-digests dt { font-size: 17px; font-weight: bold; }
-.hash-digests dd { display: flex; align-items: center; gap: 16px; margin: 0; min-width: 0; }
+.hash-digests dt, .hash-digests dd { margin: 0; padding: 0; min-width: 0; }
+.hash-digests dt { width: auto; font-size: 17px; }
+.hash-digests dd { display: flex; align-items: center; gap: 16px; }
 .hash-digests code {
   flex: 1;
   font: 16px/1.5 var(--mono);

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Select, Textarea } from '@kevinzonda/design'
+import { Button, Select, Textarea } from '@kevinzonda/design'
 import { CornerDownLeft } from 'lucide-react'
 import { ToolHeader } from '../../components/ToolControls'
 import { CopyButton } from '../../components/CopyButton'
@@ -49,9 +49,8 @@ export default function TextTool() {
         </div>
       </div>
       <div className="codec-bottom">
-        <button type="button" className="wt-text-apply" disabled={input === output} onClick={apply}>
-          <CornerDownLeft size={16} />用结果替换原文
-        </button>
+        <Button variant="secondary" className="wt-text-apply" icon={<CornerDownLeft size={16} />}
+          disabled={input === output} onClick={apply}>用结果替换原文</Button>
         <CopyButton label="复制结果" value={output} />
       </div>
     </section>

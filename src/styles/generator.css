@@ -23,8 +23,6 @@
 .length { display: grid; grid-template-columns: var(--label-width) 1fr auto; align-items: center; }
 .length label, .setting .govuk-fieldset__legend { font-weight: 600; font-size: 18px; }
 .range { display: flex; gap: 18px; align-items: center; margin-right: 36px; color: #535956; font-variant-numeric: tabular-nums; }
-.range .kvzd-design-slider { padding: 0; --govuk-brand-colour: var(--green); --govuk-border-colour: #dce1df; }
-.range .kvzd-design-slider__input { pointer-events: auto; }
 .stepper { border: 2px solid currentColor; }
 .stepper button { width: 38px; height: 38px; justify-content: center; }
 .stepper button:enabled:hover { background: #eee; }

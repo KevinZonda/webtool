@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Checkboxes, H2, Link } from '@kevinzonda/design'
+import { Checkboxes, H2, Link, Textarea } from '@kevinzonda/design'
 import { RefreshCw, RotateCcw } from 'lucide-react'
 import { ModeSwitch } from '../../components/ToolControls'
 import { CopyButton } from '../../components/CopyButton'
@@ -28,7 +28,7 @@ export default function UuidTool() {
         <div className="id-data">
           {count === 1
             ? <code className="single-id">{output[0]}</code>
-            : <textarea className="id-list" key={ids[0]} aria-label="ID 列表" readOnly
+            : <Textarea key={ids[0]} label="ID 列表" classNames={{ label: 'govuk-visually-hidden', textarea: 'id-list' }} readOnly
                 spellCheck={false} value={output.join('\n')} rows={3} />}
           <div className="metadata">
             <strong>{modes[mode].label}</strong>

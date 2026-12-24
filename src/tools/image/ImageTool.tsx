@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, Link } from '@kevinzonda/design'
+import { Alert, Button, Details, Hint, Input, Link, Loading, Slider, Switch, Textarea } from '@kevinzonda/design'
 import { Download, ImageUp, RotateCcw } from 'lucide-react'
 import { ToolHeader, ModeSwitch } from '../../components/ToolControls'
 import { CopyButton } from '../../components/CopyButton'
@@ -28,20 +28,19 @@ function Base64Output({ source, output }: { source: Blob, output?: Blob }) {
   }, [expanded, selected])
   const value = prefix ? url : url.slice(url.indexOf(',') + 1)
   return (
-    <details onToggle={e => setExpanded(e.currentTarget.open)}>
-      <summary>图片转 Base64</summary>
+    <Details summary="图片转 Base64" onToggle={e => setExpanded(e.currentTarget.open)}>
       <div className="tool-bar">
         <ModeSwitch label="编码来源" value={original} onChange={setOriginal}
           options={[[true, '原图'], [false, '处理后']]} />
-        <label><input type="checkbox" checked={prefix} onChange={e => setPrefix(e.target.checked)} /> 包含 Data URL 前缀</label>
+        <label className="image-toggle">
+          <Switch checked={prefix} onChange={setPrefix} /> 包含 Data URL 前缀
+        </label>
       </div>
-      {error && <p role="alert" className="warning">无法读取图片编码。</p>}
-      <label className="tool-field">
-        <span className="govuk-visually-hidden">Base64 结果</span>
-        <textarea rows={4} readOnly value={value} spellCheck={false} placeholder="等待图片编码" />
-      </label>
+      {error && <Alert type="error" title="无法读取图片编码。" />}
+      <Textarea label="Base64 结果" labelSize="s" classNames={{ label: 'govuk-visually-hidden' }}
+        rows={4} readOnly value={value} spellCheck={false} placeholder="等待图片编码" />
       <CopyButton label="复制编码" value={value} />
-    </details>
+    </Details>
   )
 }
 
@@ -88,35 +87,34 @@ function ImageEditor({ source }: { source: Source }) {
         <div className="image-settings">
           <strong>原图 · {bitmap.width} × {bitmap.height} · {formatBytes(blob.size)}</strong>
           <div className="image-dimensions">
-            <label className="tool-field">宽度（px）
-              <input type="number" min="1" inputMode="numeric" value={size.width || ''}
-                onChange={e => resize('width', Number(e.target.value))} />
-            </label>
-            <label className="tool-field">高度（px）
-              <input type="number" min="1" inputMode="numeric" value={size.height || ''}
-                onChange={e => resize('height', Number(e.target.value))} />
-            </label>
+            <Input label="宽度（px）" labelSize="s" type="number" min={1} inputMode="numeric"
+              value={size.width || ''} onChange={e => resize('width', Number(e.target.value))} />
+            <Input label="高度（px）" labelSize="s" type="number" min={1} inputMode="numeric"
+              value={size.height || ''} onChange={e => resize('height', Number(e.target.value))} />
           </div>
           <div className="tool-bar">
-            <label><input type="checkbox" checked={locked} onChange={e => {
-              setLocked(e.target.checked)
-              if (e.target.checked) setSize(scaledSize(bitmap, 'width', size.width || bitmap.width))
-            }} /> 锁定宽高比</label>
+            <label className="image-toggle">
+              <Switch checked={locked} onChange={checked => {
+                setLocked(checked)
+                if (checked) setSize(scaledSize(bitmap, 'width', size.width || bitmap.width))
+              }} /> 锁定宽高比
+            </label>
             <Link onClick={() => setSize({ width: bitmap.width, height: bitmap.height })}><RotateCcw size={15} /> 原始尺寸</Link>
           </div>
           <ModeSwitch label="输出格式" value={format} onChange={setFormat}
             options={(Object.keys(imageTypes) as OutputType[]).map(type => [type, imageTypes[type]])} />
           {format === 'image/png' ? <span>PNG 使用无损压缩。</span> : (
-            <label className="image-quality">图片质量 {quality}%
-              <input type="range" min={1} max={100} value={quality} onChange={e => setQuality(Number(e.target.value))} />
-            </label>
+            <div className="image-quality">图片质量 {quality}%
+              <Slider ariaLabel="图片质量" min={1} max={100} value={quality}
+                tooltip="never" onChange={value => setQuality(Number(value))} />
+            </div>
           )}
-          <small>动图仅处理首帧。{format === 'image/jpeg' && 'JPEG 的透明区域将填充为白色。'}</small>
+          <Hint>动图仅处理首帧。{format === 'image/jpeg' && 'JPEG 的透明区域将填充为白色。'}</Hint>
         </div>
         <div className="image-result">
           <div className="image-preview">
-            {error ? <p role="alert" className="warning">{error}</p> :
-              output ? <img src={output.url} alt="处理结果预览" /> : <span role="status">正在处理图片…</span>}
+            {error ? <Alert type="error" title={error} /> :
+              output ? <img src={output.url} alt="处理结果预览" /> : <Loading label="正在处理图片…" size="s" />}
           </div>
           {output && (
             <div className="tool-bar">
@@ -206,14 +204,12 @@ export default function ImageTool() {
           <ModeSwitch label="输入类型" value={base64} onChange={value => { setBase64(value); setError('') }}
             options={[[false, '图片文件'], [true, 'Base64']]} />}
       </ToolHeader>
-      {loading && <p role="status">正在读取图片…</p>}
-      {error && <p role="alert" className="warning">{error}</p>}
+      {loading && <Loading label="正在读取图片…" size="s" />}
+      {error && <Alert type="error" title={error} />}
       {source ? <ImageEditor key={source.id} source={source} /> : base64 ? (
         <div className="image-input">
-          <label className="tool-field">图片 Base64
-            <textarea value={text} onChange={e => setText(e.target.value)} rows={7} spellCheck={false}
-              placeholder="粘贴图片 Base64 或 data:image/...;base64,..."/>
-          </label>
+          <Textarea label="图片 Base64" labelSize="s" value={text} onChange={e => setText(e.target.value)}
+            rows={7} spellCheck={false} placeholder="粘贴图片 Base64 或 data:image/...;base64,..." />
           <Button disabled={!text.trim() || loading} onClick={() => open(text)}>转为图片</Button>
         </div>
       ) : (

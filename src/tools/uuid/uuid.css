@@ -5,16 +5,13 @@
   overflow-wrap: anywhere;
   user-select: all;
 }
+.id-data .govuk-form-group, .id-list { margin: 0; }
 .id-list {
-  display: block;
-  width: 100%;
   padding: 0;
   background: transparent;
-  resize: vertical;
   border: none;
   font: 16px/1.6 var(--mono);
 }
-.id-list:focus-visible { outline: 3px solid var(--govuk-focus-colour); }
 .id-result .metadata strong { color: var(--green); }
 .id-type { display: grid; grid-template-columns: var(--label-width) 1fr; align-items: center; }
 .id-type > span { font-size: 18px; font-weight: 600; }

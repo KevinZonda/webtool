@@ -1,12 +1,16 @@
 .encoding-tool .codec-heading { flex-wrap: wrap; gap: 14px; }
-.encoding-tool .govuk-select { font-size: 16px; }
+.encoding-tool .govuk-select { width: 11.5em; }
 .encoding-options, .encoding-selects { display: flex; align-items: center; gap: 14px; }
-.encoding-options { margin-top: 20px; flex-wrap: wrap; line-height: 1.6; color: var(--govuk-secondary-text-colour); }
+.encoding-options { margin: 20px 0 0; flex-wrap: wrap; }
+.encoding-options::after { display: none; }
+.encoding-tool .govuk-hint { font-size: 16px; line-height: 1.6; }
+.encoding-options .govuk-hint { order: 1; margin: 0; }
 .encoding-tool .codec-heading .govuk-link { margin-left: auto; }
 
 @media (max-width: 560px) {
   .encoding-tool .mode button { font-size: 15px; padding: 9px 10px; }
   .encoding-selects { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); width: 100%; gap: 6px; }
   .encoding-selects .govuk-select { width: 100%; min-width: 0; font-size: 14px; }
-  .encoding-options { font-size: 15px; gap: 8px; }
+  .encoding-options { gap: 8px; }
+  .encoding-tool .govuk-hint { font-size: 15px; }
 }

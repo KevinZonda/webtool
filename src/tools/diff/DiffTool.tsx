@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { H2, Textarea } from '@kevinzonda/design'
+import { H2, Switch, Textarea } from '@kevinzonda/design'
+import { ToolError } from '../../components/ToolError'
 import { ToolHeader, ModeSwitch, SwapButton } from '../../components/ToolControls'
 import { compareCharacters, compareLines, type DiffRow } from './diff'
 import './diff.css'
@@ -67,11 +68,13 @@ export default function DiffTool() {
       <div className="section-heading">
         <H2 variant="m">对比结果</H2>
         <label className="wt-diff-filter">
-          <input type="checkbox" checked={changesOnly} onChange={e => setChangesOnly(e.target.checked)} />
+          <Switch label="仅看差异" checked={changesOnly} onChange={setChangesOnly} />
           仅看差异
         </label>
       </div>
-      {error ? <p role="alert" className="warning">{error}</p> : diff ? (
+      {error ? (
+        <ToolError>{error}</ToolError>
+      ) : diff ? (
         <>
           <p role="status" className="wt-diff-counts">
             <span className="wt-minus">− 删除 {diff.removed} 行</span>

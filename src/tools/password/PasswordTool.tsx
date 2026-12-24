@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Checkboxes, H2, Link } from '@kevinzonda/design'
+import { Checkboxes, H2, Link, Progress } from '@kevinzonda/design'
 import { Eye, EyeOff, RefreshCw, RotateCcw } from 'lucide-react'
+import { ToolError } from '../../components/ToolError'
 import { NumberControl } from '../../components/NumberControl'
 import { CopyButton } from '../../components/CopyButton'
 import { defaults, generate, groups, maxLength, minLength, similar, type Settings } from './password'
@@ -36,13 +37,12 @@ export default function PasswordTool() {
             ))}
           </div>
           <div className="metadata">
-            <span className={'strength level-' + password.level}>
-              <span className="meter" aria-hidden="true">
-                {[1, 2, 3, 4].map(n => <i key={n} className={n <= password.level ? 'filled' : ''} />)}
-              </span>
+            <div className={'strength level-' + password.level}>
+              <Progress className="meter" aria-hidden="true" type="steps" stepsCount={4}
+                percent={password.level * 25} showInfo={false} color="currentColor" trailColor="#cfdfd7" />
               <span className="govuk-visually-hidden">密码强度</span>
               {['弱', '中等', '强', '很强'][password.level - 1]}
-            </span>
+            </div>
             <span>{settings.length} 位字符</span>
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function PasswordTool() {
       <div className="setting">
         <Checkboxes name="characters" small legend="字符类型" options={options}
           value={settings.types} onChange={types => update({ types })} />
-        {warning && <p className="warning" role="alert">请至少保留一种字符类型。</p>}
+        {warning && <ToolError>请至少保留一种字符类型。</ToolError>}
       </div>
       <div className="setting">
         <Checkboxes name="exclude" small legend="附加选项"

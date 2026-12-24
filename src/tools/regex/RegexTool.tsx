@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Alert, Checkboxes, H2, Input, Select, SummaryList, Textarea } from '@kevinzonda/design'
 import { ToolHeader, ModeSwitch } from '../../components/ToolControls'
 import { CopyButton } from '../../components/CopyButton'
 import { useWorkerTask } from '../../hooks/useWorkerTask'
@@ -14,6 +15,9 @@ const regexTask = {
 }
 
 const modifiers = { g: '全局', i: '忽略大小写', m: '多行', s: '点号匹配换行', u: 'Unicode', y: '粘连' }
+const flagOptions = Object.entries(modifiers).map(([value, label]) => ({
+  value, label: <><code>{value}</code> {label}</>,
+}))
 
 function Highlight({ text, matches }: { text: string, matches: RegexMatch[] }) {
   return (
@@ -59,58 +63,38 @@ export default function RegexTool() {
         <ModeSwitch label="操作" value={replacing} onChange={setReplacing}
           options={[[false, '匹配'], [true, '替换']]} />
       </ToolHeader>
-      <label className="tool-field">正则表达式
-        <input value={pattern} onChange={e => setPattern(e.target.value)} autoComplete="off" spellCheck={false}
-          autoCapitalize="off" placeholder="输入 JavaScript 表达式，无需首尾斜杠" />
-      </label>
-      <div className="tool-bar regex-flags" role="group" aria-label="修饰符">
-        {Object.entries(modifiers).map(([key, label]) => (
-          <label key={key}>
-            <input type="checkbox" checked={flags.includes(key)}
-              onChange={e => setFlags(e.target.checked ? flags + key : flags.replace(key, ''))} />
-            <code>{key}</code> {label}
-          </label>
-        ))}
-      </div>
+      <Input label="正则表达式" labelSize="s" value={pattern} onChange={e => setPattern(e.target.value)}
+        autoComplete="off" spellCheck={false} autoCapitalize="off" placeholder="输入 JavaScript 表达式，无需首尾斜杠" />
+      <Checkboxes name="regex-flags" className="regex-flags" small legend={<span className="govuk-visually-hidden">修饰符</span>}
+        options={flagOptions} value={[...flags]} onChange={values => setFlags(values.join(''))} />
       {replacing && (
-        <label className="tool-field">替换为
-          <input value={replacement} onChange={e => setReplacement(e.target.value)} spellCheck={false}
-            placeholder="可引用 $1、$2 或 $<名称>，留空删除匹配内容" />
-        </label>
+        <Input label="替换为" labelSize="s" value={replacement} onChange={e => setReplacement(e.target.value)}
+          spellCheck={false} placeholder="可引用 $1、$2 或 $<名称>，留空删除匹配内容" />
       )}
       <div className="tool-grid">
-        <label className="tool-field">测试文本
-          <textarea rows={6} spellCheck={false} value={text} onChange={e => setText(e.target.value)}
-            placeholder="输入或粘贴待匹配的文本" />
-        </label>
-        <div className="tool-field">
-          <strong role="status">匹配结果{response && 'matches' in response && `（${matches.length} 项）`}</strong>
-          {response && 'error' in response ? <p className="warning" role="alert">{response.error}</p>
+        <Textarea label="测试文本" labelSize="s" rows={6} spellCheck={false} value={text}
+          onChange={e => setText(e.target.value)} placeholder="输入或粘贴待匹配的文本" />
+        <div>
+          <H2 variant="s"><span role="status">匹配结果{response && 'matches' in response && `（${matches.length} 项）`}</span></H2>
+          {response && 'error' in response ? <Alert type="error">{response.error}</Alert>
             : <Highlight text={text} matches={matches} />}
         </div>
       </div>
       {current && Object.keys(current.groups).length > 0 && (
         <div className="regex-groups">
-          <label className="tool-field">捕获组
-            <select value={index} onChange={e => setIndex(Number(e.target.value))}>
-              {matches.map((match, i) => (
-                <option key={i} value={i}>匹配 {i + 1} · 位置 {match.start}–{match.end}</option>
-              ))}
-            </select>
-          </label>
-          <dl>{Object.entries(current.groups).map(([key, value]) => (
-            <div key={key}>
-              <dt>{/^\d+$/.test(key) ? '$' + key : `$<${key}>`}</dt>
-              <dd>{value === undefined ? '未匹配' : value || '空字符串'}</dd>
-            </div>
-          ))}</dl>
+          <Select label="捕获组" labelSize="s" value={String(index)} onChange={value => setIndex(Number(value))}
+            options={matches.map((match, i) => ({
+              value: String(i), label: `匹配 ${i + 1} · 位置 ${match.start}–${match.end}`,
+            }))} />
+          <SummaryList items={Object.entries(current.groups).map(([key, value]) => ({
+            key: /^\d+$/.test(key) ? '$' + key : `$<${key}>`,
+            value: value === undefined ? '未匹配' : value || '空字符串',
+          }))} />
         </div>
       )}
       {replacing && (
         <>
-          <label className="tool-field">替换结果
-            <textarea rows={4} value={output ?? ''} readOnly spellCheck={false} />
-          </label>
+          <Textarea label="替换结果" labelSize="s" rows={4} value={output ?? ''} readOnly spellCheck={false} />
           <div className="codec-bottom"><CopyButton label="复制结果" value={output ?? ''} /></div>
         </>
       )}

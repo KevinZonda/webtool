@@ -1,13 +1,21 @@
-.jwt .section-heading { border: 0; padding-bottom: 12px; }
-.jwt .section-heading label { font-size: 18px; font-weight: 700; }
-.jwt-input { display: block; margin: 0 0 16px; }
+.jwt-input { display: block; position: relative; margin: 0 0 16px; }
+.jwt-input .govuk-link {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  text-underline-offset: 4px;
+}
 .jwt-input textarea { word-break: break-all; }
 .jwt .copy { width: fit-content; margin: 16px 0 0 auto; }
-.claims { margin: 36px 0 0; border-top: 2px solid; }
-.claims div { display: grid; grid-template-columns: 180px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.claims dt { font-weight: 600; }
-.claims dd { overflow-wrap: anywhere; margin: 0; }
+.claims { margin: 36px 0 0; border-top: 2px solid; font-size: 16px; }
+.claims dd { overflow-wrap: anywhere; }
 .claims code { font-family: var(--mono); }
-@media (max-width: 760px) {
-  .claims div { grid-template-columns: 1fr; gap: 6px; }
+.claims :is(dt, dd) { padding-block: 16px; }
+@media (max-width: 640px) {
+  .claims :is(dt, dd) { padding-block: 0; }
+  .claims { padding-top: 16px; }
 }

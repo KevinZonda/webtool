@@ -3,7 +3,7 @@
 .image-tool .section-heading .tool-bar { margin: 0 0 0 auto; }
 .image-tool .mode button { padding-inline: 18px; }
 .image-tool .govuk-button { width: auto; margin: 0; }
-.image-tool .warning { margin-block: 14px; }
+.image-tool > :is(.kvzd-design-alert, .kvzd-design-loading) { margin-top: 14px; }
 .image-tool .image-drop {
   display: flex;
   flex-direction: column;
@@ -30,12 +30,11 @@
   align-items: stretch;
 }
 .image-tool .image-input .govuk-button { align-self: start; }
-.image-tool .image-dimensions { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
-.image-tool .image-dimensions input { min-width: 0; width: 100%; }
+.image-tool .image-dimensions { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .image-tool .image-settings .tool-bar, .image-tool .image-result .tool-bar { margin: 0; justify-content: space-between; }
-.image-tool input[type=checkbox] { width: 18px; height: 18px; vertical-align: middle; margin: 0; accent-color: var(--green); }
-.image-tool .image-quality { display: grid; gap: 12px; font-weight: 600; }
-.image-tool input[type=range] { width: 100%; margin: 0; accent-color: var(--green); cursor: pointer; }
+.image-tool .image-toggle { display: flex; align-items: center; gap: 8px; font-size: 16px; cursor: pointer; }
+.image-tool .image-quality { display: grid; gap: 8px; font-weight: 600; }
+.image-settings .govuk-hint { font-size: 14px; margin: 0; }
 .image-tool .image-preview {
   display: grid;
   place-items: center;
@@ -46,10 +45,8 @@
   background: repeating-conic-gradient(#f0f2f1 0 25%, white 25% 50%) 0 0 / 20px 20px;
 }
 .image-tool .image-preview img { width: 100%; height: 270px; object-fit: contain; }
-.image-tool details { margin-top: 30px; border-top: 1px solid var(--line); }
-.image-tool summary { font-size: 18px; font-weight: 600; padding-block: 18px; cursor: pointer; }
-.image-tool details .tool-bar, .image-tool details .tool-field { margin-bottom: 16px; }
-.image-tool textarea { overflow-wrap: anywhere; }
+.image-tool .govuk-details { margin: 30px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.image-tool .govuk-details__text { display: flex; flex-direction: column; gap: 16px; }
 @media (max-width: 520px) {
   .image-tool .mode button { padding-inline: 11px; font-size: 15px; }
   .image-tool .image-preview img { height: 206px; }

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Button, Link, Textarea } from '@kevinzonda/design'
+import { Button, H2, Hint, Link, Loading, Select, Textarea } from '@kevinzonda/design'
 import { Download } from 'lucide-react'
 import { ToolHeader, ModeSwitch } from '../../components/ToolControls'
+import { ToolError } from '../../components/ToolError'
 import { CopyButton } from '../../components/CopyButton'
 import { useWorkerTask } from '../../hooks/useWorkerTask'
 import { downloadBlob } from '../../utils/download'
@@ -32,6 +33,9 @@ const formulaTask = {
   reuse: true,
 }
 
+const backgrounds = [{ value: 'transparent', label: '透明' }, { value: 'white', label: '白色' }]
+const scales = [1, 2, 3, 4].map(n => ({ value: String(n), label: n + '×' }))
+
 async function downloadPng(image: HTMLImageElement, formula: FormulaImage, scale: number) {
   const width = formula.width * scale
   const height = formula.height * scale
@@ -50,6 +54,7 @@ export default function LatexTool() {
   const request = useMemo(() => source.trim() ? { source, engine, white } : null, [source, engine, white])
   const response = useWorkerTask<FormulaRequest, FormulaResponse>(request, formulaTask)
   const result = response && 'svg' in response ? response : undefined
+  const renderError = response && 'error' in response ? response.error : undefined
   const url = result ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(result.svg) : ''
   useEffect(() => setError(''), [response, scale])
 
@@ -72,7 +77,8 @@ export default function LatexTool() {
         <div>
           <Textarea label="LaTeX 源码" labelSize="s" rows={7} spellCheck={false} value={source}
             autoCapitalize="off" autoComplete="off" autoCorrect="off" placeholder="输入或粘贴 LaTeX 公式"
-            aria-invalid={!!response && 'error' in response} onChange={e => setSource(e.target.value)} />
+            aria-invalid={!!renderError} aria-describedby={renderError ? 'formula-error' : undefined}
+            onChange={e => setSource(e.target.value)} />
           <div className="tool-bar formula-examples" aria-label="公式示例">
             {Object.entries(examples).map(([name, value]) => (
               <Link key={name} onClick={() => setSource(value)}>{name}</Link>
@@ -80,11 +86,11 @@ export default function LatexTool() {
           </div>
         </div>
         <div>
-          <h2 className="govuk-label govuk-label--s">公式预览</h2>
+          <H2 variant="s">公式预览</H2>
           <div className={'formula-preview' + (white ? ' white' : '')} aria-live="polite">
             {result ? <img ref={image} src={url} alt={source} onError={() => setError('无法显示图片，请检查公式。')} />
-              : response && 'error' in response ? <p className="warning" role="alert">{response.error}</p>
-              : source.trim() ? '正在渲染…' : '输入公式后自动预览'}
+              : renderError ? <ToolError id="formula-error">{renderError}</ToolError>
+              : source.trim() ? <Loading size="s" label="正在渲染…" delay={200} /> : '输入公式后自动预览'}
           </div>
           <div className="formula-meta">
             <span>{result && `PNG · ${result.width * scale} × ${result.height * scale} px`}</span>
@@ -94,25 +100,18 @@ export default function LatexTool() {
       </div>
       <div className="formula-export">
         <div className="tool-bar">
-          <label>背景
-            <select value={white ? 'white' : 'transparent'} onChange={e => setWhite(e.target.value === 'white')}>
-              <option value="transparent">透明</option>
-              <option value="white">白色</option>
-            </select>
-          </label>
-          <label>PNG 倍率
-            <select value={scale} onChange={e => setScale(Number(e.target.value))}>
-              {[1, 2, 3, 4].map(n => <option key={n} value={n}>{n}×</option>)}
-            </select>
-          </label>
+          <Select label="背景" labelSize="s" options={backgrounds} value={white ? 'white' : 'transparent'}
+            onChange={value => setWhite(value === 'white')} />
+          <Select label="PNG 倍率" labelSize="s" options={scales} value={String(scale)}
+            onChange={value => setScale(Number(value))} />
         </div>
         <div className="tool-bar">
           <Button icon={<Download size={18} />} disabled={!result} variant="secondary" href={url} download="formula.svg">下载 SVG</Button>
           <Button icon={<Download size={18} />} disabled={!result} onClick={savePng}>下载 PNG</Button>
         </div>
       </div>
-      {error && <p className="warning" role="alert">{error}</p>}
-      <p className="formula-hint">支持单条公式和多行公式环境。{engine === 'KaTeX' && 'KaTeX 负责解析，MathJax 负责排版。'}预览与导出使用同一份 SVG。</p>
+      {error && <ToolError>{error}</ToolError>}
+      <Hint className="formula-hint">支持单条公式和多行公式环境。{engine === 'KaTeX' && 'KaTeX 负责解析，MathJax 负责排版。'}预览与导出使用同一份 SVG。</Hint>
     </section>
   )
 }

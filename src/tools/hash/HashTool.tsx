@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Alert, FileUpload, Input, Paragraph, Progress, SummaryList, Textarea } from '@kevinzonda/design'
 import { ToolHeader, ModeSwitch } from '../../components/ToolControls'
 import { CopyButton } from '../../components/CopyButton'
 import { hashData, type Digest } from './hash'
@@ -51,34 +52,30 @@ export default function HashTool() {
           options={[[false, '文本'], [true, '文件']]} />
       </ToolHeader>
       <div hidden={fileMode}>
-        <label className="tool-field">原始文本（UTF-8）
-          <textarea spellCheck={false} autoCapitalize="off" rows={4} value={text}
-            onChange={e => setText(e.target.value)} placeholder="输入或粘贴文本，自动计算四种摘要" />
-        </label>
+        <Textarea label="原始文本（UTF-8）" labelSize="s" spellCheck={false} autoCapitalize="off" rows={4}
+          value={text} onChange={e => setText(e.target.value)} placeholder="输入或粘贴文本，自动计算四种摘要" />
       </div>
       <div hidden={!fileMode}>
-        <label className="tool-field">选择本地文件
-          <input ref={picker} type="file" onChange={e => setFile(e.target.files?.[0] ?? null)} />
-        </label>
+        <FileUpload label="选择本地文件" ref={picker} onChange={e => setFile(e.target.files?.[0] ?? null)} />
       </div>
-      {error ? <p className="warning" role="alert">无法计算摘要，请检查输入并重试。</p>
-        : source && !results.length && <p role="status">正在计算摘要… {progress}%</p>}
+      {error ? <Alert type="error">无法计算摘要，请检查输入并重试。</Alert>
+        : source && !results.length && (
+          <div role="status">
+            正在计算摘要… <span className="govuk-visually-hidden">{progress}%</span>
+            <Progress percent={progress} aria-hidden="true" />
+          </div>
+        )}
       {results.length > 0 && (
         <div>
-          <dl className="hash-digests">
-            {results.map(({ name, value }) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd><code>{value}</code><CopyButton value={value} label={'复制 ' + name} /></dd>
-              </div>
-            ))}
-          </dl>
-          <label className="tool-field">核对摘要（可选）
-            <input value={expected} onChange={e => setExpected(e.target.value)} placeholder="粘贴预期的十六进制摘要" spellCheck={false} />
-          </label>
-          {expected.trim() && <p role="status" className={match ? 'hash-match' : 'warning'}>
+          <SummaryList className="hash-digests" items={results.map(({ name, value }) => ({
+            key: name,
+            value: <><code>{value}</code><CopyButton value={value} label={'复制 ' + name} /></>,
+          }))} />
+          <Input label="核对摘要（可选）" labelSize="s" value={expected} onChange={e => setExpected(e.target.value)}
+            placeholder="粘贴预期的十六进制摘要" spellCheck={false} />
+          {expected.trim() && <Paragraph role="status" variant="s" className={match ? 'hash-match' : 'warning'}>
             {match ? `与 ${match.name} 摘要一致` : '与四种摘要均不一致'}
-          </p>}
+          </Paragraph>}
         </div>
       )}
     </section>

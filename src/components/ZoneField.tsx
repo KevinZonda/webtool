@@ -1,11 +1,8 @@
+import { Select } from '@kevinzonda/design'
 import { localZone, zones } from '../utils/zones'
 
+const options = zones.map(value => ({ value, label: value === localZone ? `本地 · ${value}` : value }))
+
 export function ZoneField({ value, onChange }: { value: string, onChange: (zone: string) => void }) {
-  return (
-    <label className="tool-field">时区
-      <select value={value} onChange={e => onChange(e.target.value)}>
-        {zones.map(zone => <option key={zone} value={zone}>{zone === localZone ? '本地 · ' : ''}{zone}</option>)}
-      </select>
-    </label>
-  )
+  return <Select label="时区" labelSize="s" value={value} onChange={onChange} options={options} />
 }

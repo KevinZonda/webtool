@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Hint, Input, Select, SummaryList } from '@kevinzonda/design'
 import { SwapButton } from '../../components/ToolControls'
 import { CopyButton } from '../../components/CopyButton'
 import { convertUnit, parseQuantity, units } from './unit'
@@ -24,9 +25,7 @@ export default function UnitTool() {
   }
   const results = new Map(choices.map(unit => [unit[0], value === undefined ? '' : convertUnit(value, source, unit)]))
   const output = results.get(to)!
-  const options = choices.map(([symbol, name]) => (
-    <option key={symbol} value={symbol}>{name}（{symbol}）</option>
-  ))
+  const options = choices.map(([symbol, name]) => ({ value: symbol, label: `${name}（${symbol}）` }))
 
   return (
     <section className="utility unit-tool" aria-label="单位换算">
@@ -41,20 +40,13 @@ export default function UnitTool() {
         ))}
       </div>
       <div className="unit-pair">
-        <label className="tool-field">原单位
-          <select value={from} onChange={e => setPair([e.target.value, to])}>{options}</select>
-        </label>
+        <Select label="原单位" labelSize="s" value={from} options={options} onChange={next => setPair([next, to])} />
         <SwapButton label="交换单位" onClick={() => setPair([to, from])} />
-        <label className="tool-field">目标单位
-          <select value={to} onChange={e => setPair([from, e.target.value])}>{options}</select>
-        </label>
+        <Select label="目标单位" labelSize="s" value={to} options={options} onChange={next => setPair([from, next])} />
       </div>
-      <label className="tool-field">输入数值（{from}）
-        <input inputMode="decimal" autoComplete="off" spellCheck={false} placeholder="请输入数值"
-          value={input} onChange={e => setInput(e.target.value)}
-          aria-invalid={!!error} aria-describedby={error ? 'unit-error' : undefined} />
-      </label>
-      {error && <p role="alert" className="warning" id="unit-error">{error}</p>}
+      <Input label={`输入数值（${from}）`} labelSize="s" inputMode="decimal" autoComplete="off" spellCheck={false}
+        placeholder="请输入数值" value={input} onChange={e => setInput(e.target.value)}
+        error={error && <span role="alert">{error}</span>} />
       <div className="tool-output unit-result">
         <div>
           <span>换算结果</span>
@@ -62,16 +54,12 @@ export default function UnitTool() {
         </div>
         <CopyButton value={output === '超出范围' ? '' : output} label="复制数值" />
       </div>
-      {category === '数据容量' && <p className="unit-hint">十进制单位每级相差 1,000 倍，二进制单位每级相差 1,024 倍。1 B = 8 bit。</p>}
+      {category === '数据容量' && <Hint>十进制单位每级相差 1,000 倍，二进制单位每级相差 1,024 倍。1 B = 8 bit。</Hint>}
       {value !== undefined && (
-        <dl className="unit-details" aria-label="其他单位换算结果">
-          {choices.filter(([symbol]) => symbol !== from && symbol !== to).map(([symbol, name]) => (
-            <div key={symbol}>
-              <dt>{name}</dt>
-              <dd>{results.get(symbol)} {symbol}</dd>
-            </div>
-          ))}
-        </dl>
+        <section aria-label="其他单位换算结果">
+          <SummaryList className="unit-details" items={choices.filter(([symbol]) => symbol !== from && symbol !== to)
+            .map(([symbol, name]) => ({ key: name, value: `${results.get(symbol)} ${symbol}` }))} />
+        </section>
       )}
     </section>
   )

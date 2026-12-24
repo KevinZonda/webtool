@@ -86,6 +86,9 @@ main { flex: 1; padding-bottom: 72px; }
 .directory a:is(:hover, :focus-visible) { background: #eef9f4; }
 .directory a:is(:hover, :focus-visible) strong { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
 
+.kvzd-design-slider { padding: 0; --govuk-brand-colour: var(--green); --govuk-border-colour: #dce1df; }
+.kvzd-design-slider__input { pointer-events: auto; }
+
 .swap { display: flex; align-items: center; justify-content: center; height: 44px; width: 44px; }
 .swap:hover { background: #d7ede1; }
 .copy { position: relative; }
@@ -102,7 +105,7 @@ main { flex: 1; padding-bottom: 72px; }
   align-items: center;
   justify-content: center;
 }
-.copy-error { position: absolute; right: 0; top: calc(100% + 5px); white-space: nowrap; font-size: 14px; color: var(--govuk-error-colour); }
+.copy .warning { position: absolute; right: 0; top: calc(100% + 5px); white-space: nowrap; font-size: 14px; color: var(--govuk-error-colour); }
 
 .section-heading, .section-heading .govuk-link, footer .container, footer .govuk-link {
   display: flex;
@@ -116,7 +119,8 @@ main { flex: 1; padding-bottom: 72px; }
 }
 .section-heading h2 { margin: 0; font-size: 25px; }
 .section-heading .govuk-link { font-size: 16px; gap: 6px; text-underline-offset: 4px; }
-.warning { font-size: 16px; color: var(--govuk-error-colour); margin: 0; }
+.govuk-error-message { font-size: 16px; overflow-wrap: anywhere; }
+.warning { color: var(--govuk-error-colour); margin: 0; }
 
 .codec-heading { margin: 0; }
 .mode { display: flex; }
@@ -126,7 +130,7 @@ main { flex: 1; padding-bottom: 72px; }
 .mode button[aria-pressed=true] { background: var(--govuk-text-colour); color: white; border-color: var(--govuk-text-colour); }
 .editors { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin: 28px 0 20px; }
 .editors .govuk-form-group { min-width: 0; margin: 0; }
-.editors .govuk-label { margin: 0 0 12px; font-size: 18px; }
+.editors .govuk-label, .editors h2 { margin: 0 0 12px; font-size: 18px; }
 .editors textarea {
   padding: 14px;
   margin: 0;
@@ -135,7 +139,6 @@ main { flex: 1; padding-bottom: 72px; }
   resize: vertical;
 }
 .editors textarea[readonly] { background: #eef9f4; border-color: var(--green); }
-.editors textarea[aria-invalid=true] { border-color: var(--govuk-error-colour); }
 .codec-bottom { display: flex; align-items: center; gap: 12px; }
 .codec-bottom .copy { margin-left: auto; }
 

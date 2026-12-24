@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from '@kevinzonda/design'
+import { Hint, Input, Link, SummaryList } from '@kevinzonda/design'
 import { ToolHeader } from '../../components/ToolControls'
 import { CopyButton } from '../../components/CopyButton'
 import { calculateSubnet } from './ip'
@@ -26,14 +26,10 @@ export default function IpTool() {
           ))}
         </div>
       </ToolHeader>
-      <label className="tool-field">
-        IP 地址 / CIDR
-        <input autoCapitalize="off" spellCheck={false} autoComplete="off" value={input}
-          onChange={e => setInput(e.target.value)} placeholder="例如 192.168.1.42/24"
-          aria-invalid={!!error} aria-describedby={error ? 'ip-error' : 'ip-hint'} />
-      </label>
-      <p className="ip-hint" id="ip-hint">IPv4 也支持点分掩码，例如 192.168.1.42/255.255.255.0。省略前缀时按单个地址计算。</p>
-      {error && <p id="ip-error" className="warning" role="alert">{error}</p>}
+      <Input label="IP 地址 / CIDR" labelSize="s" autoCapitalize="off" spellCheck={false} autoComplete="off"
+        value={input} onChange={e => setInput(e.target.value)} placeholder="例如 192.168.1.42/24"
+        hint="IPv4 也支持点分掩码，例如 192.168.1.42/255.255.255.0。省略前缀时按单个地址计算。"
+        error={error && <span role="alert">{error}</span>} />
       {subnet && <SubnetResult subnet={subnet} />}
     </section>
   )
@@ -59,16 +55,12 @@ function SubnetResult({ subnet }: { subnet: ReturnType<typeof calculateSubnet> }
         </div>
         <CopyButton label="复制结果" value={summary} />
       </div>
-      <dl className="ip-details">
-        {rows.map(([label, value]) => (
-          <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-        ))}
-      </dl>
-      <p className="ip-hint">{!v4
+      <SummaryList className="ip-details" items={rows.map(([key, value]) => ({ key, value }))} />
+      <Hint>{!v4
         ? 'IPv6 没有广播地址。这里按整个前缀范围计数，未扣除特定用途的保留地址。'
         : prefix === 31 ? '/31 按点对点链路计算，两个地址都可用。'
         : prefix === 32 ? '/32 表示单个主机地址。'
-        : '可用地址数已扣除网络地址和广播地址，未扣除其他保留地址。'}</p>
+        : '可用地址数已扣除网络地址和广播地址，未扣除其他保留地址。'}</Hint>
     </>
   )
 }

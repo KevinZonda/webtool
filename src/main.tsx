@@ -1,7 +1,7 @@
 import { StrictMode, Suspense, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { H1, Link, Paragraph, SearchInput } from '@kevinzonda/design'
-import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react'
+import { Empty, H1, Link, Loading, Paragraph, SearchInput } from '@kevinzonda/design'
+import { ArrowRight, ArrowUpRight, SearchX, ShieldCheck } from 'lucide-react'
 import { categories, resolvePage, tools, type Category } from './catalog'
 import '@kevinzonda/design/style.css'
 import './styles/style.css'
@@ -44,7 +44,8 @@ function Directory({ category }: { category: Category }) {
         ))}
       </ul>
       {matches.length === 0 && (
-        <p role="status">没有找到匹配的工具。<Link onClick={() => setQuery('')}>清空搜索</Link></p>
+        <Empty role="status" title="没有找到匹配的工具" illustration={<SearchX size={36} />}
+          actions={<Link onClick={() => setQuery('')}>清空搜索</Link>} />
       )}
     </>
   )
@@ -90,7 +91,7 @@ function App() {
         ) : <Directory category={category} key={category} />}
         {tools.filter(item => item === tool || retained.includes(item.id)).map(({ id, component: Tool }) => (
           <div key={id} hidden={tool?.id !== id}>
-            <Suspense fallback={<p role="status">正在加载工具…</p>}>
+            <Suspense fallback={<Loading label="正在加载工具…" delay={150} />}>
               <Tool />
             </Suspense>
           </div>

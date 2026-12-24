@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { H2, Input } from '@kevinzonda/design'
+import { H2, Hint, Input } from '@kevinzonda/design'
+import { ToolError } from '../../components/ToolError'
 import { ToolHeader } from '../../components/ToolControls'
 import { CopyButton } from '../../components/CopyButton'
 import { bases, parseInteger, type Base } from './radix'
@@ -31,8 +32,8 @@ export default function RadixTool() {
           </div>
         )
       })}
-      {error && <p id="radix-error" className="warning" role="alert">请输入有效的{labels[source.base]}整数。</p>}
-      <p className="cb-hint">在任意一栏输入整数即可转换，支持负数和 0b、0o、0x 前缀。</p>
+      {error && <ToolError id="radix-error">请输入有效的{labels[source.base]}整数。</ToolError>}
+      <Hint className="cb-hint">在任意一栏输入整数即可转换，支持负数和 0b、0o、0x 前缀。</Hint>
     </section>
   )
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, Textarea } from '@kevinzonda/design'
+import { Alert, Button, H2, Hint, Loading, Textarea } from '@kevinzonda/design'
 import { Download, ImageUp, QrCode } from 'lucide-react'
 import { ToolHeader, ModeSwitch } from '../../components/ToolControls'
 import { CopyButton } from '../../components/CopyButton'
@@ -35,22 +35,21 @@ function Generator({ text, setText }: { text: string, setText: (text: string) =>
       <div>
         <Textarea label="二维码内容" labelSize="s" rows={8} placeholder="输入文字、网址或其他内容"
           spellCheck={false} autoComplete="off" autoCapitalize="off" value={text}
-          aria-invalid={!!error} aria-describedby={error ? 'qr-error' : undefined}
+          error={error && <span role="alert">{error}</span>}
           onChange={event => setText(event.target.value)} />
-        {error && <p className="warning" id="qr-error" role="alert">{error}</p>}
         <div className="tool-bar qr-options">
           <strong>纠错级别</strong>
           <ModeSwitch label="纠错级别" value={level} onChange={setLevel}
             options={correctionLevels.map(item => [item, item])} />
         </div>
-        <p className="qr-hint">从 L 到 H，纠错能力逐渐增强，可容纳的内容逐渐减少。</p>
+        <Hint className="qr-hint">从 L 到 H，纠错能力逐渐增强，可容纳的内容逐渐减少。</Hint>
       </div>
       <div>
-        <h2 className="govuk-label govuk-label--s">二维码预览</h2>
+        <H2 variant="s">二维码预览</H2>
         <div className="qr-preview">
-          {images ? <img src={images.svg} alt="生成的二维码" /> : (
-            <><QrCode size={48} aria-hidden="true" /><span>{text && !error ? '正在生成…' : '输入内容后自动生成'}</span></>
-          )}
+          {images ? <img src={images.svg} alt="生成的二维码" />
+            : text && !error ? <Loading label="正在生成…" delay={200} />
+            : <><QrCode size={48} aria-hidden="true" /><span>输入内容后自动生成</span></>}
         </div>
         <div className="qr-downloads">
           {(['png', 'svg'] as const).map(format => (
@@ -113,7 +112,7 @@ function Scanner({ file, setFile }: { file: File | null, setFile: (file: File) =
   return (
     <div className="editors pair">
       <div>
-        <h2 className="govuk-label govuk-label--s">二维码图片</h2>
+        <H2 variant="s">二维码图片</H2>
         <input ref={picker} type="file" accept="image/*" hidden onChange={event => {
           const picked = event.target.files?.[0]
           if (picked) setFile(picked)
@@ -135,12 +134,12 @@ function Scanner({ file, setFile }: { file: File | null, setFile: (file: File) =
           ) : <ImageUp size={40} aria-hidden="true" />}
           <strong>{preview ? '更换图片' : '选择图片'}</strong>
         </button>
-        <p className="qr-hint">也可将图片拖入上方区域，或直接在此页粘贴。</p>
+        <Hint className="qr-hint">也可将图片拖入上方区域，或直接在此页粘贴。</Hint>
       </div>
       <div>
         <Textarea label="识别结果" labelSize="s" rows={8} value={result} readOnly spellCheck={false}
           placeholder={file && !result && !error ? '正在识别…' : '识别到的文本将显示在这里'} />
-        {error && <p className="warning" role="alert">{error}</p>}
+        {error && <Alert type="error" title={error} />}
         <CopyButton label="复制结果" value={result} />
       </div>
     </div>

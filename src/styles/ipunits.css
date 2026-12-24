@@ -1,6 +1,6 @@
 .ip-tool, .unit-tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.ip-tool input, .unit-tool input { font-family: var(--mono); }
-.ip-hint, .unit-hint { margin: -8px 0 0; font-size: 15px; color: var(--govuk-secondary-text-colour); line-height: 1.6; }
+.ip-tool .govuk-hint, .unit-tool .govuk-hint { font-size: 15px; line-height: 1.6; }
+.ip-tool > .govuk-hint, .unit-tool > .govuk-hint { margin: -8px 0 0; }
 .ip-result, .unit-result { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .ip-result strong, .unit-result strong {
   display: block;
@@ -9,31 +9,23 @@
   margin-top: 5px;
   user-select: all;
 }
-.ip-details, .unit-details { margin: 0; }
-.ip-details > div, .unit-details > div {
-  display: grid;
-  align-items: baseline;
-  grid-template-columns: 150px 1fr;
-  gap: 8px;
-  padding-block: 14px;
-  border-bottom: 1px solid var(--line);
-}
-.ip-details dt, .unit-details dt { font-weight: 600; }
-.ip-details dd, .unit-details dd { margin: 0; font: 16px/1.5 var(--mono); overflow-wrap: anywhere; }
+.ip-details, .unit-details { margin: 0; font-size: 16px; }
+.ip-details dt { width: 150px; }
+.ip-details dd, .unit-details dd { font: 16px/1.5 var(--mono); overflow-wrap: anywhere; }
 .unit-categories { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 16px; border-bottom: 2px solid; }
 .unit-categories button { border: 2px solid; font-weight: 600; padding: 8px 16px; }
 .unit-categories button:hover { background: #eee; }
 .unit-categories button[aria-pressed=true] { background: var(--govuk-text-colour); border-color: var(--govuk-text-colour); color: white; }
-.unit-pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 16px; }
+.unit-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 16px; }
 .unit-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
-.unit-details > div { grid-template-columns: auto 1fr; }
+.unit-details > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: baseline; margin: 0; padding-block: 14px; }
+.unit-details dt, .unit-details dd { width: auto; padding: 0; margin: 0; }
 .unit-details dd { text-align: right; }
 @media (max-width: 760px) {
   .unit-categories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .unit-categories button { padding-inline: 0; font-size: 15px; }
   .unit-details { grid-template-columns: minmax(0, 1fr); }
   .unit-pair { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .ip-details > div { grid-template-columns: 1fr; }
   .ip-result, .unit-result { flex-direction: column; align-items: start; gap: 10px; }
   .ip-result .copy, .unit-result .copy { align-self: end; }
   .ip-tool .section-heading .govuk-link { font-size: 14px; }

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Textarea } from '@kevinzonda/design'
-import { ToolHeader } from '../../components/ToolControls'
+import { Link, SummaryList, Textarea } from '@kevinzonda/design'
+import { Trash2 } from 'lucide-react'
 import { CopyButton } from '../../components/CopyButton'
 import { decodeJwt } from './jwt'
 import './jwt.css'
@@ -17,17 +17,14 @@ export default function JwtTool() {
 
   return (
     <section className="jwt" aria-label="JWT 解码">
-      <ToolHeader onClear={() => setInput('')}>
-        <label htmlFor="jwt-input">JWT 令牌</label>
-      </ToolHeader>
       <div className="editors jwt-input">
-        <textarea className="govuk-textarea" id="jwt-input" rows={3} spellCheck={false}
+        <Textarea label="JWT 令牌" labelSize="s" id="jwt-input" rows={3} spellCheck={false}
           autoCapitalize="off" autoComplete="off" autoCorrect="off"
           value={input} onChange={e => setInput(e.target.value)}
-          placeholder="粘贴三段式 JWT，可包含 Bearer 前缀" aria-invalid={!!error}
-          aria-describedby={error ? 'jwt-error' : undefined} />
+          placeholder="粘贴三段式 JWT，可包含 Bearer 前缀"
+          error={error && <span role="alert">{error}</span>} />
+        <Link onClick={() => setInput('')}><Trash2 size={16} />清空</Link>
       </div>
-      {error && <p className="warning" role="alert" id="jwt-error">{error}</p>}
       <div className="editors pair">
         <div>
           <Textarea label="头部 Header" labelSize="s" spellCheck={false} rows={7}
@@ -41,18 +38,13 @@ export default function JwtTool() {
         </div>
       </div>
       {result && (
-        <dl className="claims">
-          {result.times.map(({ key, label, date }) => (
-            <div key={key}>
-              <dt>{label} <code>{key}</code></dt>
-              <dd><time dateTime={date.toISOString()}>{date.toLocaleString('zh-CN', { timeZoneName: 'short' })}</time></dd>
-            </div>
-          ))}
-          <div>
-            <dt>签名 Signature</dt>
-            <dd><code>{result.signature || '无签名'}</code></dd>
-          </div>
-        </dl>
+        <SummaryList className="claims" items={[
+          ...result.times.map(({ key, label, date }) => ({
+            key: <>{label} <code>{key}</code></>,
+            value: <time dateTime={date.toISOString()}>{date.toLocaleString('zh-CN', { timeZoneName: 'short' })}</time>,
+          })),
+          { key: '签名 Signature', value: <code>{result.signature || '无签名'}</code> },
+        ]} />
       )}
     </section>
   )

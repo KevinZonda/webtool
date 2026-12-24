@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button } from '@kevinzonda/design'
 import { Check, Copy } from 'lucide-react'
+import { ToolError } from './ToolError'
 
 export function CopyButton({ value, label }: { value: string, label: string }) {
   const [status, setStatus] = useState<'idle' | 'done' | 'error'>('idle')
@@ -27,7 +28,7 @@ export function CopyButton({ value, label }: { value: string, label: string }) {
       <Button onClick={copy} disabled={!value} icon={status === 'done' ? <Check size={20} /> : <Copy size={20} />}>
         <span aria-live="polite">{status === 'done' ? '已复制' : label}</span>
       </Button>
-      {status === 'error' && <span className="copy-error" role="alert">请选中文本手动复制</span>}
+      {status === 'error' && <ToolError>请选中文本手动复制</ToolError>}
     </div>
   )
 }

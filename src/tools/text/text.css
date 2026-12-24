@@ -6,8 +6,8 @@
   gap: 12px;
 }
 .wt-text .section-heading :is(.govuk-form-group, .govuk-label) { margin: 0; }
-.wt-text .section-heading .govuk-label { font-size: 18px; }
-.wt-text .section-heading select { font-size: 16px; min-width: 150px; }
+.wt-text .section-heading .govuk-label { font-size: 18px; white-space: nowrap; }
+.wt-text .section-heading select { width: auto; min-width: 150px; }
 .wt-text-stats {
   flex-wrap: wrap;
   gap: 4px 16px;
@@ -16,11 +16,10 @@
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
-.wt-text-apply { text-decoration: underline; text-underline-offset: 4px; gap: 6px; }
-.wt-text-apply:hover:enabled { color: var(--green); }
+.wt-text-apply { gap: 6px; }
 @media (max-width: 520px) {
   .wt-text .section-heading .govuk-form-group { gap: 6px; }
   .wt-text .section-heading .govuk-label { font-size: 16px; }
   .wt-text .section-heading select { min-width: 0; }
-  .wt-text-apply { font-size: 14px; gap: 4px; }
+  .wt-text .wt-text-apply { font-size: 14px; gap: 4px; padding-inline: 6px; }
 }

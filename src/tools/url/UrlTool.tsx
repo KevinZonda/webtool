@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Hint, Select } from '@kevinzonda/design'
 import { ToolHeader, ModeSwitch } from '../../components/ToolControls'
 import { ConverterEditors } from '../../components/ConverterEditors'
 import { convertUrl, parseQuery, type UrlFormat } from './url'
@@ -10,6 +11,7 @@ const formats = {
   url: { name: '完整 URL', hint: '保留 URL 中的分隔符，例如 /、?、= 和 &。' },
   form: { name: '表单参数', hint: '空格编码为 +，加号编码为 %2B。' },
 }
+const formatOptions = Object.entries(formats).map(([value, { name }]) => ({ value, label: name }))
 
 export default function UrlTool() {
   const [mode, setMode] = useState<typeof modes[number][0]>('encode')
@@ -37,19 +39,11 @@ export default function UrlTool() {
         <ModeSwitch label="操作" value={mode} onChange={setMode}
           options={modes} />
       </ToolHeader>
-      <div className="encoding-options">
-        {query
-          ? <span>支持完整 URL 或查询字符串。重复参数会合并为数组，加号会解码为空格。</span>
-          : <>
-              <select className="govuk-select" aria-label="处理方式" value={format}
-                onChange={e => setFormat(e.target.value as UrlFormat)}>
-                {Object.entries(formats).map(([value, { name }]) =>
-                  <option key={value} value={value}>{name}</option>
-                )}
-              </select>
-              <span>{formats[format].hint}</span>
-            </>}
-      </div>
+      {query
+        ? <Hint className="encoding-options">支持完整 URL 或查询字符串。重复参数会合并为数组，加号会解码为空格。</Hint>
+        : <Select label="处理方式" classNames={{ root: 'encoding-options', label: 'govuk-visually-hidden' }}
+            hint={formats[format].hint} options={formatOptions} value={format}
+            onChange={next => setFormat(next as UrlFormat)} />}
       <ConverterEditors input={input} onInput={setInput} output={output} error={error} rows={9} onSwap={query ? undefined : swap}
         inputLabel={query ? 'URL 或查询字符串' : decoding ? '已编码文本' : '原始文本'}
         outputLabel={query ? '查询参数（JSON）' : decoding ? '解码结果' : '编码结果'}

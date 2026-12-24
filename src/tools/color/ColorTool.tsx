@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Input } from '@kevinzonda/design'
 import { Check, Pipette } from 'lucide-react'
+import { ToolError } from '../../components/ToolError'
 import { CopyButton } from '../../components/CopyButton'
 import { convertColor, formats, type Format } from './color'
 import '../../styles/colorbase.css'
@@ -44,9 +45,9 @@ export default function ColorTool() {
             </div>
           )
         })}
-        {!color && <p className="warning" id="color-error" role="alert">
+        {!color && <ToolError id="color-error">
           请输入有效的 {source.format} 色值，例如 {examples[source.format]}。
-        </p>}
+        </ToolError>}
       </div>
     </section>
   )

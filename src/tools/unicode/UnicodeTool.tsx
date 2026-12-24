@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Select } from '@kevinzonda/design'
 import { ToolHeader } from '../../components/ToolControls'
 import { ConverterEditors } from '../../components/ConverterEditors'
 import { convertUnicode, type UnicodeFormat } from './unicode'
@@ -10,6 +11,7 @@ const formats = {
   points: { name: 'Unicode 码点', example: 'U+4E2D U+6587 U+1F600' },
   hex: { name: 'UTF-8 Hex', example: 'E4 B8 AD E6 96 87 F0 9F 98 80' },
 }
+const formatOptions = Object.entries(formats).map(([value, { name }]) => ({ value, label: name }))
 
 function FormatSelect({ label, value, onChange }: {
   label: string
@@ -17,10 +19,8 @@ function FormatSelect({ label, value, onChange }: {
   onChange: (format: UnicodeFormat) => void
 }) {
   return (
-    <select className="govuk-select" aria-label={label} value={value}
-      onChange={e => onChange(e.target.value as UnicodeFormat)}>
-      {Object.entries(formats).map(([key, { name }]) => <option key={key} value={key}>{name}</option>)}
-    </select>
+    <Select label={label} classNames={{ label: 'govuk-visually-hidden' }}
+      options={formatOptions} value={value} onChange={next => onChange(next as UnicodeFormat)} />
   )
 }
 

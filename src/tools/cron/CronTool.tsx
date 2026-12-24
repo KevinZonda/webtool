@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { H2, Link } from '@kevinzonda/design'
+import { H2, Input, Link, Select } from '@kevinzonda/design'
 import { RefreshCw } from 'lucide-react'
 import { CopyButton } from '../../components/CopyButton'
 import { ZoneField } from '../../components/ZoneField'
@@ -48,10 +48,8 @@ export default function CronTool() {
   return (
     <section className="utility tc-tool" aria-label="Cron 表达式">
       <div className="tc-cron-fields">
-        <label className="tool-field">Cron 表达式
-          <input value={input} onChange={e => setInput(e.target.value)} spellCheck={false}
-            aria-invalid={!!error} placeholder="分 时 日 月 星期" />
-        </label>
+        <Input label="Cron 表达式" labelSize="s" value={input} onChange={e => setInput(e.target.value)}
+          spellCheck={false} placeholder="分 时 日 月 星期" error={error && <span role="alert">{error}</span>} />
         <ZoneField value={zone} onChange={setZone} />
         <CopyButton label="复制表达式" value={result ? input.trim() : ''} />
       </div>
@@ -62,28 +60,21 @@ export default function CronTool() {
         {fields.map(({ name, choices }, index) => {
           const position = hasSeconds ? index : index - 1
           const current = complete ? (parts[position] ?? '') : '*'
-          const custom = current && current !== '*' && !choices.includes(current)
+          const options = choices.map(value => ({ value, label: index === 5 ? weekdays[value] : value }))
+          if (current && current !== '*' && !choices.includes(current)) options.unshift({ value: current, label: current })
+          options.unshift({ value: '*', label: '任意' })
+          if (index === 0) options.unshift({ value: '', label: '省略' })
           return (
-            <label key={name} className="tool-field">{name}
-              <select disabled={!complete} value={current} onChange={e => {
-                const value = e.target.value
+            <Select key={name} label={name} labelSize="s" options={options} disabled={!complete} value={current}
+              onChange={value => {
                 if (position < 0) parts.unshift(value)
                 else if (!value) parts.shift()
                 else parts[position] = value
                 setInput(parts.join(' '))
-              }}>
-                {index === 0 && <option value="">省略</option>}
-                <option value="*">任意</option>
-                {custom && <option value={current}>{current}</option>}
-                {choices.map(choice => (
-                  <option key={choice} value={choice}>{index === 5 ? weekdays[choice] : choice}</option>
-                ))}
-              </select>
-            </label>
+              }} />
           )
         })}
       </div>
-      {error && <p role="alert" className="warning">{error}</p>}
       {result && (
         <>
           <div className="tool-output tc-description">{result.description}</div>
