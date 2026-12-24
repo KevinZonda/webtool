@@ -1,19 +1,24 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { H1, Link, Paragraph } from '@kevinzonda/design'
-import { ArrowUpRight, CodeXml, KeyRound, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Braces, CodeXml, Fingerprint, KeyRound, ShieldCheck } from 'lucide-react'
 import { PasswordTool } from './PasswordTool'
 import { Base64Tool } from './Base64Tool'
+import { JwtTool } from './JwtTool'
+import { JsonTool } from './JsonTool'
 import '@kevinzonda/design/style.css'
 import './style.css'
 
 const tools = {
-  password: { name: '密码生成器', icon: KeyRound, description: '自定义长度和字符类型，生成安全的随机密码。' },
-  base64: { name: 'Base64 编解码', icon: CodeXml, description: '在 UTF-8 文本和 Base64 字符串之间实时转换。' },
+  password: { name: '密码生成器', short: '密码', icon: KeyRound, description: '自定义长度和字符类型，生成安全的随机密码。' },
+  base64: { name: 'Base64 编解码', short: 'Base64', icon: CodeXml, description: '在 UTF-8 文本和 Base64 字符串之间实时转换。' },
+  jwt: { name: 'JWT 解码', short: 'JWT', icon: Fingerprint, description: '仅解码 JWT 头部与载荷，不验证签名。' },
+  json: { name: 'JSON Prettier', short: 'JSON', icon: Braces, description: '格式化或压缩 JSON，保留数字精度。' },
 }
 
 function currentTool(): keyof typeof tools {
-  return location.hash === '#base64' ? 'base64' : 'password'
+  const id = location.hash.slice(1)
+  return Object.hasOwn(tools, id) ? id as keyof typeof tools : 'password'
 }
 
 function App() {
@@ -32,9 +37,9 @@ function App() {
         <div className="container top">
           <a className="brand" href="#password"><img width="40" height="40" src="./icon.svg" alt="" />WebTool</a>
           <nav aria-label="工具">
-            {Object.entries(tools).map(([id, { name, icon: Icon }]) =>
-              <a key={id} href={'#' + id} aria-current={active === id ? 'page' : undefined}>
-                <Icon size={19} />{name}
+            {Object.entries(tools).map(([id, { name, short, icon: Icon }]) =>
+              <a key={id} aria-label={name} href={'#' + id} aria-current={active === id ? 'page' : undefined}>
+                <Icon size={19} /><span>{name}</span><span className="short">{short}</span>
               </a>
             )}
           </nav>
@@ -53,6 +58,8 @@ function App() {
         </div>
         <div hidden={active !== 'password'}><PasswordTool /></div>
         <div hidden={active !== 'base64'}><Base64Tool /></div>
+        {active === 'jwt' && <JwtTool />}
+        <div hidden={active !== 'json'}><JsonTool /></div>
       </main>
       <footer>
         <div className="container">

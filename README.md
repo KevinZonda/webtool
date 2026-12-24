@@ -1,15 +1,18 @@
 # WebTool
 
-使用 React、TypeScript、Vite 和 [KevinZonda 设计系统](https://design.kevinzonda.com/) 构建的静态工具站。两个工具都在浏览器中运行，页面不会上传或持久化密码和输入文本。
+使用 React、TypeScript、Vite 和 [KevinZonda 设计系统](https://design.kevinzonda.com/) 构建的静态工具站。所有工具都在浏览器中运行，页面不会上传或持久化密码和输入文本。
 
 - `#password` 通过 Web Crypto 生成 4 至 64 位随机密码，默认 20 位。每种选定字符至少出现一次。强度根据长度和可用字符集大小粗略估算。
 - `#base64` 实时转换 UTF-8 文本和标准 Base64。解码时也接受 URL 安全字符、空白和省略末尾填充的输入。点击“编码”或“解码”会保留输入，点击双向箭头会把结果作为新输入并切换方向。
+
+- `#jwt` 解码三段式 JWT，支持 `Bearer` 前缀，展示头部、载荷、原始签名与本地时间（`iat`、`nbf`、`exp`）。切换到其他工具时清除令牌。此工具不验证签名，不能据此判断令牌是否可信。
+- `#json` 实时格式化或压缩标准 JSON，可选 2 空格、4 空格或 Tab 缩进。只调整字符串外的空白，保留原始数字、字段顺序和重复键。输出上限为 16,777,216 个 UTF-16 码元。
 
 ## 本地开发
 
 使用 Node.js 24 或更高版本。首次运行先执行 `pnpm install`，然后执行 `pnpm dev`。
 
-- `pnpm test` 运行密码生成和 Base64 编解码测试。
+- `pnpm test` 运行四个工具的单元测试。
 - `pnpm build` 执行类型检查并生成静态文件到 `dist/`。
 - `pnpm preview` 预览构建产物。
 

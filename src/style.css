@@ -24,7 +24,8 @@ header { background: #000; color: white; }
 .top { min-height: 68px; }
 .top a { text-decoration: none; }
 .brand { font-size: 28px; letter-spacing: -.9px; font-weight: 700; gap: 6px; margin-left: -5px; }
-nav { align-self: stretch; gap: 32px; margin-left: 62px; }
+nav { align-self: stretch; gap: 28px; margin-left: 48px; white-space: nowrap; }
+nav .short { display: none; }
 nav a { height: 100%; gap: 9px; position: relative; font-size: 17px; color: #d1d4d3; }
 nav a[aria-current] { font-weight: 600; color: white; }
 nav a[aria-current]::after {
@@ -172,12 +173,29 @@ main { flex: 1; padding-bottom: 72px; }
 .codec-bottom { display: flex; align-items: center; gap: 12px; }
 .codec-bottom .copy { margin-left: auto; }
 
+.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.pair textarea { tab-size: 4; }
+.jwt .section-heading { border: 0; padding-bottom: 12px; }
+.jwt .section-heading label { font-size: 18px; font-weight: 700; }
+.jwt-input { display: block; margin: 0 0 16px; }
+.jwt-input textarea { word-break: break-all; }
+.jwt .copy { width: fit-content; margin: 16px 0 0 auto; }
+.claims { margin: 36px 0 0; border-top: 2px solid; }
+.claims div { display: grid; grid-template-columns: 180px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.claims dt { font-weight: 600; }
+.claims dd { overflow-wrap: anywhere; margin: 0; }
+.claims code { font-family: var(--mono); }
+
 footer { border-top: 1px solid var(--line); background: #f6f7f7; }
 footer .container { justify-content: space-between; padding: 26px 0; gap: 16px; }
 footer span, footer .govuk-link { font-size: 15px; gap: 7px; color: var(--govuk-secondary-text-colour); }
 footer span svg { color: var(--green); }
 footer .govuk-link { gap: 3px; text-underline-offset: 3px; }
 
+@media (max-width: 960px) {
+  nav { margin-left: 28px; gap: 20px; }
+  nav a { font-size: 16px; gap: 6px; }
+}
 @media (max-width: 900px) {
   .container { width: calc(100% - 56px); }
   .setting { --label-width: 124px; }
@@ -188,14 +206,14 @@ footer .govuk-link { gap: 3px; text-underline-offset: 3px; }
   .actions { gap: 0; }
   .actions .copy { margin-left: 6px; }
   .range { margin-right: 20px; }
-  nav { margin-left: 38px; gap: 22px; }
 }
-@media (max-width: 760px) {
-  .container { width: calc(100% - 40px); }
+@media (max-width: 850px) {
   .top { flex-wrap: wrap; padding-top: 10px; }
   .brand { font-size: 25px; }
   nav { order: 3; flex-basis: 100%; margin-left: 0; gap: 26px; height: 52px; }
-  nav a { font-size: 16px; gap: 6px; }
+}
+@media (max-width: 760px) {
+  .container { width: calc(100% - 40px); }
   .intro { padding: 32px 0 24px; }
   .intro h1 { font-size: 32px; margin-bottom: 8px; }
   .intro p { font-size: 16px; }
@@ -219,8 +237,18 @@ footer .govuk-link { gap: 3px; text-underline-offset: 3px; }
   main { padding-bottom: 48px; }
   .codec-heading { margin-top: 0; }
   .editors { grid-template-columns: 1fr; gap: 4px; margin-top: 22px; }
+  .pair { gap: 22px; }
+  .claims div { grid-template-columns: 1fr; gap: 6px; }
   .editors textarea { height: 168px; font-size: 16px; }
   .swap { justify-self: center; transform: rotate(90deg); }
+}
+@media (max-width: 630px) {
+  nav { gap: 0; justify-content: space-between; height: 64px; }
+  nav a { flex: 1; flex-direction: column; justify-content: center; gap: 4px; font-size: 14px; }
+  nav a span { display: none; }
+  nav .short { display: block; }
+  .json-mode button { padding: 9px clamp(6px, 2.5vw, 16px); font-size: 15px; }
+  .codec-bottom { flex-wrap: wrap; }
 }
 @media (max-width: 520px) {
   .intro { position: relative; }
@@ -238,6 +266,5 @@ footer .govuk-link { gap: 3px; text-underline-offset: 3px; }
   .container { width: calc(100% - 32px); }
   .art { display: none; }
   .setting .govuk-checkboxes { grid-template-columns: 1fr; }
-  nav { gap: 16px; }
-  nav a { font-size: 15px; }
+  .json-mode button { padding-inline: 6px; }
 }

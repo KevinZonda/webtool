@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 36" shape-rendering="crispEdges">
+  <defs>
+    <g id="brace">
+      <path d="M21 4H27V8H23V9H22V15H20V17H19V18H20V20H22V26H23V27H27V31H21V30H19V28H18V22H17V20H14V15H17V13H18V7H19V5H21Z"/>
+    </g>
+    <g id="braces">
+      <use href="#brace"/>
+      <use href="#brace" transform="translate(66) scale(-1 1)"/>
+      <path d="M28 16H30V18H28ZM32 16H34V18H32ZM36 16H38V18H36Z"/>
+    </g>
+    <path id="shine" d="M21 4H27V5H21V6H19V5H21ZM18 7H19V13H18ZM14 15H17V16H14ZM23 27H27V28H23Z"/>
+  </defs>
+  <g stroke="#071d17" stroke-width="2">
+    <use href="#braces" y="2" fill="#071d17"/>
+    <use href="#braces" y="1" fill="#129268"/>
+    <use href="#braces" fill="#45dd9a" paint-order="stroke"/>
+  </g>
+  <g fill="#a1ffcc">
+    <use href="#shine"/>
+    <use href="#shine" transform="translate(66) scale(-1 1)"/>
+  </g>
+  <path fill="#071d17" d="M10 3H11V6H12V7H15V8H12V9H11V12H10V9H9V8H6V7H9V6H10Z M56 23H57V25H58V26H60V27H58V28H57V30H56V28H55V27H53V26H55V25H56Z"/>
+  <path fill="#159c69" d="M53 5H54V7H56V8H54V10H53V8H51V7H53ZM12 26H13V28H15V29H13V31H12V29H10V28H12Z M59 16H61V18H59Z"/>
+</svg>
