@@ -118,6 +118,11 @@ export const tools: Tool[] = [
     component: lazy(() => import('./MarkdownTool').then(m => ({ default: m.MarkdownTool }))),
   },
   {
+    id: 'latex', name: 'LaTeX 公式', category: 'writing', keywords: 'katex mathjax tex 数学 图片',
+    description: '实时预览公式，导出 SVG 或 PNG 图片。',
+    component: lazy(() => import('./LatexTool').then(m => ({ default: m.LatexTool }))),
+  },
+  {
     id: 'image', name: '图片处理', category: 'media', keywords: 'png jpeg jpg webp 图像',
     description: '压缩、缩放、转换格式和 Base64 编解码。',
     component: lazy(() => import('./ImageTool').then(m => ({ default: m.ImageTool }))),

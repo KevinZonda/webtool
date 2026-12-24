@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@kevinzonda/design": "^0.3.1",
+    "@mathjax/mathjax-tex-font": "^4.1.3",
+    "@mathjax/src": "^4.1.3",
     "cron-parser": "^5.11.0",
     "cronstrue": "^3.71.0",
     "diff": "^9.0.0",
@@ -18,6 +20,7 @@
     "hash-wasm": "^4.13.0",
     "ipaddr.js": "^2.5.0",
     "jsqr": "^1.4.0",
+    "katex": "^0.19.1",
     "lucide-react": "^1.96.0",
     "luxon": "^3.7.2",
     "marked": "^18.4.4",
