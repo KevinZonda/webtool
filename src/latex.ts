@@ -10,7 +10,7 @@ import '@mathjax/src/js/input/tex/ams/AmsConfiguration.js'
 import '@mathjax/src/js/input/tex/color/ColorConfiguration.js'
 import '@mathjax/src/js/input/tex/boldsymbol/BoldsymbolConfiguration.js'
 import '@mathjax/src/js/input/tex/newcommand/NewcommandConfiguration.js'
-import katex from 'katex'
+import { renderMathML } from './mathml.ts'
 
 const adaptor = liteAdaptor()
 RegisterHTMLHandler(adaptor)
@@ -56,14 +56,7 @@ export function renderFormula({ source, engine, white }: FormulaRequest): Formul
 
   // A fresh parser keeps user-defined macros local to this expression.
   const useKatex = engine === 'KaTeX'
-  let input = text
-  if (useKatex) {
-    const markup = katex.renderToString(text, {
-      output: 'mathml', displayMode: true, strict: 'ignore', maxSize: 50, maxExpand: 1000,
-      trust: () => { throw new Error('不支持外部资源或 HTML 命令。') },
-    })
-    input = markup.slice(markup.indexOf('<math '), markup.lastIndexOf('</math>') + 7)
-  }
+  const input = useKatex ? renderMathML(text, true) : text
   const parser = useKatex ? new MathML() : new TeX({
     packages: ['base', 'ams', 'color', 'boldsymbol', 'newcommand'],
     formatError: (_parser: unknown, e: Error) => { throw new Error(e.message) },

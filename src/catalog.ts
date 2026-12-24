@@ -114,7 +114,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'markdown', name: 'Markdown', category: 'writing', keywords: 'md 编辑器',
-    description: '实时预览 Markdown，导出 HTML 文件。',
+    description: '实时预览 Markdown 和 LaTeX 公式，导出 HTML。',
     component: lazy(() => import('./MarkdownTool').then(m => ({ default: m.MarkdownTool }))),
   },
   {
