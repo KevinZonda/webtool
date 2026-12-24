@@ -1,0 +1,31 @@
+.regex-tool { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+.regex-tool .tool-grid { align-items: start; }
+
+.regex-tool .regex-flags { gap: 8px 22px; }
+.regex-flags label { display: flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer; }
+.regex-flags code { font: bold 17px var(--mono); }
+.regex-flags input { margin: 0; width: 21px; height: 21px; accent-color: var(--green); }
+.regex-tool .regex-preview {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+  min-height: 160px;
+  padding: 10px 14px;
+  max-height: 24rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font: 16px/1.55 var(--mono);
+}
+.regex-preview mark { color: #12251c; background: #7ef1b0; }
+.regex-preview mark:nth-of-type(even) { background: #ffdf70; }
+.regex-preview mark:empty { border-left: 2px solid var(--green); }
+.regex-groups dl { display: grid; gap: 0; margin: 12px 0 0; }
+.regex-groups dl div { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.regex-groups dt, .regex-groups dd { font-family: var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.regex-groups dt { min-width: 55px; font-weight: bold; color: var(--green); }
+.regex-groups dd { margin: 0; }
+
+@media (max-width: 760px) {
+  .regex-tool .regex-preview { min-height: 110px; }
+}

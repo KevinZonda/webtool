@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { compareCharacters, compareLines, textOperations, textStats } from '../src/text.ts'
+import { compareCharacters, compareLines } from '../src/tools/diff/diff.ts'
+import { textOperations, textStats } from '../src/tools/text/text.ts'
 
 const run = (label, s) => textOperations.find(item => item.label === label).run(s)
 

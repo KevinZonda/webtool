@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { renderFormula } from '../src/latex.ts'
+import { renderFormula } from '../src/tools/latex/latex.ts'
 
 for (const engine of ['MathJax', 'KaTeX']) {
   const render = (source, white = false) => renderFormula({ source, engine, white })

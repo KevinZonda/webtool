@@ -2,17 +2,10 @@ import { StrictMode, Suspense, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { H1, Link, Paragraph, SearchInput } from '@kevinzonda/design'
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react'
-import { categories, tools, type Category } from './catalog'
+import { categories, resolvePage, tools, type Category } from './catalog'
 import '@kevinzonda/design/style.css'
-import './style.css'
-import './utility.css'
-
-function currentPage() {
-  const id = location.hash.slice(1)
-  const tool = tools.find(item => item.id === id)
-  const category = tool?.category ?? (Object.hasOwn(categories, id) ? id as Category : 'all')
-  return { tool, category }
-}
+import './styles/style.css'
+import './styles/utility.css'
 
 function Directory({ category }: { category: Category }) {
   const [query, setQuery] = useState('')
@@ -58,10 +51,11 @@ function Directory({ category }: { category: Category }) {
 }
 
 function App() {
-  const [{ tool, category }, setPage] = useState(currentPage)
+  const [{ tool, category, retained }, setPage] = useState(() => resolvePage(location.hash))
   useEffect(() => {
     const navigate = () => {
-      setPage(currentPage())
+      const hash = location.hash
+      setPage(previous => resolvePage(hash, previous.retained))
       window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', navigate)
@@ -94,14 +88,13 @@ function App() {
             <div className="art" aria-hidden="true"><img src={'./' + tool.id + '.svg'} alt="" /></div>
           </div>
         ) : <Directory category={category} key={category} />}
-        {tools.filter(item => item.keepMounted).map(({ id, component: Tool }) =>
-          <div key={id} hidden={tool?.id !== id}><Tool /></div>
-        )}
-        {tool && !tool.keepMounted && (
-          <Suspense key={tool.id} fallback={<p role="status">正在加载工具…</p>}>
-            <tool.component />
-          </Suspense>
-        )}
+        {tools.filter(item => item === tool || retained.includes(item.id)).map(({ id, component: Tool }) => (
+          <div key={id} hidden={tool?.id !== id}>
+            <Suspense fallback={<p role="status">正在加载工具…</p>}>
+              <Tool />
+            </Suspense>
+          </div>
+        ))}
       </main>
       <footer>
         <div className="container">

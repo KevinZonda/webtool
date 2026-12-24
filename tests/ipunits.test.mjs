@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { calculateSubnet, convertUnit, parseQuantity, units } from '../src/ipunits.ts'
+import { calculateSubnet } from '../src/tools/ip/ip.ts'
+import { convertUnit, parseQuantity, units } from '../src/tools/unit/unit.ts'
 
 test('IPv4 networks and dotted masks share the same address bounds', () => {
   const subnet = calculateSubnet('192.168.1.140/26')

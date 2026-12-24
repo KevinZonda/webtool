@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { markdown } from '../src/markdown.ts'
+import { markdown } from '../src/tools/markdown/markdown.ts'
 
 const parse = source => markdown.parse(source, { async: false })
 

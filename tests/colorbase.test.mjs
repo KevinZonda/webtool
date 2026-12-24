@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { parseInteger, convertColor, bases } from '../src/colorbase.ts'
+import { parseInteger, bases } from '../src/tools/radix/radix.ts'
+import { convertColor } from '../src/tools/color/color.ts'
 
 test('base conversion preserves very large signed integers and handles prefixed notation', () => {
   const number = (1n << 1400n) + 987654321n

@@ -50,3 +50,13 @@
 - `pnpm preview` 预览构建产物。
 
 可将 `dist/` 部署到静态文件服务器。请使用 HTTPS 或 localhost，以便浏览器允许一键复制。若浏览器拒绝剪贴板权限，可手动选中并复制结果。
+
+## 代码结构
+
+- `src/catalog.ts` 定义分类、搜索关键词、Hash 路由和各工具的动态导入。工具首次访问时加载，标记了 `keepMounted` 的工具在切换页面后保留内存中的状态，刷新页面后重置。
+- `src/tools/<id>/` 存放工具页面、专用逻辑、样式和 Worker。页面组件使用默认导出，便于 React 按需加载。
+- `src/components/` 提供工具栏、模式切换、输入输出编辑器、复制按钮等共用控件。`src/styles/` 存放站点及多个工具共用的样式。
+- `src/hooks/` 管理跨组件复用的 React 逻辑。`useWorkerTask` 接收稳定的配置和随输入变化的请求对象，请求为 `null` 时取消任务。
+- `src/utils/` 存放跨工具复用的转换逻辑和浏览器操作，例如 MathML、画布渲染与文件下载。
+
+新增工具时，在 `src/tools/<id>/` 创建页面，在 `src/catalog.ts` 注册路由，并添加 `public/<id>.svg` 图标。将测试放入 `tests/`，使用 `pnpm test` 和 `pnpm build` 验证。

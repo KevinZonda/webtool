@@ -1,0 +1,77 @@
+.result {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 30px;
+  background: #eef9f4;
+  border-left: 5px solid var(--green);
+}
+.metadata, .actions, .actions button, .stepper, .stepper button {
+  display: flex;
+  align-items: center;
+}
+.metadata { margin-top: 14px; gap: 14px; font-size: 15px; color: #48554f; }
+.actions { gap: 6px; }
+.actions > button { justify-content: center; height: 44px; width: 44px; }
+.actions > button:hover { background: #d7ede1; }
+.actions .copy { margin-left: 13px; }
+.setting {
+  --label-width: 158px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.length { display: grid; grid-template-columns: var(--label-width) 1fr auto; align-items: center; }
+.length label, .setting .govuk-fieldset__legend { font-weight: 600; font-size: 18px; }
+.range { display: flex; gap: 18px; align-items: center; margin-right: 36px; color: #535956; font-variant-numeric: tabular-nums; }
+.range .kvzd-design-slider { padding: 0; --govuk-brand-colour: var(--green); --govuk-border-colour: #dce1df; }
+.range .kvzd-design-slider__input { pointer-events: auto; }
+.stepper { border: 2px solid currentColor; }
+.stepper button { width: 38px; height: 38px; justify-content: center; }
+.stepper button:enabled:hover { background: #eee; }
+.stepper input {
+  appearance: textfield;
+  border: 1px solid var(--line);
+  border-block: none;
+  border-radius: 0;
+  height: 38px;
+  width: 54px;
+  font: 600 18px var(--mono);
+  text-align: center;
+}
+.stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { appearance: none; }
+.setting .govuk-form-group { margin: 0; }
+.setting .govuk-fieldset__legend { float: left; width: var(--label-width); margin: 0; line-height: 44px; }
+.setting .govuk-checkboxes { display: flex; justify-content: space-between; flex-wrap: wrap; }
+.setting .govuk-checkboxes__item { flex-wrap: nowrap; margin: 0; }
+.setting .govuk-checkboxes__input { flex-shrink: 0; }
+.setting .govuk-checkboxes__label { font-size: 17px; line-height: 24px; padding-right: 0; max-width: none; }
+.setting code { font: 15px var(--mono); color: #5c6460; margin-left: 4px; white-space: nowrap; }
+.setting .warning { margin-left: var(--label-width); }
+@media (max-width: 900px) {
+  .setting { --label-width: 124px; }
+  .result { padding: 26px 22px; gap: 12px; }
+  .actions { gap: 0; }
+  .actions .copy { margin-left: 6px; }
+  .range { margin-right: 20px; }
+}
+@media (max-width: 760px) {
+  .result { display: block; padding: 24px 20px; }
+  .actions { margin-top: 24px; gap: 10px; }
+  .actions .copy { margin-left: auto; }
+  .setting { padding: 16px 0; }
+  .length { grid-template-columns: 1fr auto; row-gap: 16px; }
+  .range { grid-row: 2; grid-column: 1 / -1; margin: 0; }
+  .setting .govuk-fieldset__legend { float: none; width: auto; line-height: 1.5; margin-bottom: 8px; }
+  .setting .govuk-checkboxes { display: grid; grid-template-columns: 1fr 1fr; }
+  .setting .govuk-checkboxes > :only-child { grid-column: 1 / -1; }
+  .setting .govuk-checkboxes__label { font-size: 16px; }
+  .setting code { font-size: 14px; }
+  .setting .warning { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .result { padding-inline: 16px; }
+  .setting code { margin-left: 1px; }
+}
+@media (max-width: 370px) {
+  .setting .govuk-checkboxes { grid-template-columns: 1fr; }
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { defaults, formatUuid, generateIds, maxCount, maxLength, minLength } from '../src/ids.ts'
+import { defaults, formatUuid, generateIds, maxCount, maxLength, minLength } from '../src/tools/uuid/uuid.ts'
 
 test('generates canonical UUIDs with the requested version and variant', () => {
   for (const mode of ['v4', 'v7']) {

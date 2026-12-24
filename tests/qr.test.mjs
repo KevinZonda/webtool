@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import QRCode from 'qrcode'
-import { correctionLevels, generateQr, readQr } from '../src/qr.ts'
+import { correctionLevels, generateQr, readQr } from '../src/tools/qr/qr.ts'
 
 test('QR exports a square PNG and SVG for each correction level', async () => {
   for (const level of correctionLevels) {

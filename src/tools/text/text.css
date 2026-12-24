@@ -1,0 +1,26 @@
+.wt-text .section-heading .govuk-form-group,
+.wt-text-apply,
+.wt-text-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wt-text .section-heading :is(.govuk-form-group, .govuk-label) { margin: 0; }
+.wt-text .section-heading .govuk-label { font-size: 18px; }
+.wt-text .section-heading select { font-size: 16px; min-width: 150px; }
+.wt-text-stats {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 10px 0 0;
+  color: var(--govuk-secondary-text-colour);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.wt-text-apply { text-decoration: underline; text-underline-offset: 4px; gap: 6px; }
+.wt-text-apply:hover:enabled { color: var(--green); }
+@media (max-width: 520px) {
+  .wt-text .section-heading .govuk-form-group { gap: 6px; }
+  .wt-text .section-heading .govuk-label { font-size: 16px; }
+  .wt-text .section-heading select { min-width: 0; }
+  .wt-text-apply { font-size: 14px; gap: 4px; }
+}

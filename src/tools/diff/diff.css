@@ -1,0 +1,27 @@
+.wt-diff-filter,
+.wt-diff-counts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wt-diff-filter { gap: 8px; cursor: pointer; }
+.wt-diff-filter input { accent-color: var(--govuk-text-colour); margin: 0; width: 20px; height: 20px; cursor: pointer; }
+.wt-diff .warning { margin-top: 16px; }
+.wt-diff-counts span { padding: 4px 8px; font-size: 15px; }
+.wt-diff .wt-minus { background: #ffefef; }
+.wt-diff .wt-plus { background: #e5f8ee; }
+.wt-diff .wt-minus span, .wt-diff-counts .wt-minus { color: #9f2525; }
+.wt-diff .wt-plus span, .wt-diff-counts .wt-plus { color: #0c6543; }
+.wt-diff table { width: 100%; border-collapse: collapse; table-layout: fixed; border: 1px solid var(--line); }
+.wt-diff th { background: #f3f5f4; text-align: left; padding: 10px; border-bottom: 1px solid var(--line); }
+.wt-diff tr > :first-child { border-right: 1px solid var(--line); }
+.wt-diff td { padding: 3px 8px; vertical-align: top; font: 15px/1.6 var(--mono); }
+.wt-diff td span { user-select: none; float: left; text-align: right; width: 5.5ch; white-space: pre; color: #606963; }
+.wt-diff td code { display: block; margin-left: 6.5ch; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; font: inherit; }
+.wt-diff del { background: #ffbfc0; text-decoration: none; }
+.wt-diff ins { background: #88eabb; text-decoration: none; }
+@media (max-width: 520px) {
+  .wt-diff td { padding-inline: 4px; font-size: 13px; }
+  .wt-diff td span { width: auto; font-size: 12px; }
+  .wt-diff td code { margin-left: 0; padding-left: 6px; overflow: hidden; }
+}

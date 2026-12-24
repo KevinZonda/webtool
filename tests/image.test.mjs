@@ -1,6 +1,7 @@
 import test from 'node:test'
+import { renderImage } from '../src/utils/canvas.ts'
 import assert from 'node:assert/strict'
-import { asImageBlob, formatBytes, parseImageBase64, renderImage, scaledSize } from '../src/image.ts'
+import { asImageBlob, formatBytes, parseImageBase64, scaledSize } from '../src/tools/image/image.ts'
 
 test('image Base64 keeps binary bytes and detects the real format', async () => {
   const bytes = Buffer.from([0xff, 0xd8, 0xff, 0x11, 0x00, 0x00])

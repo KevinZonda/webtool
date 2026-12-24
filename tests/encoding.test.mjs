@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { convertUnicode, convertUrl, parseQuery } from '../src/encoding.ts'
+import { convertUnicode } from '../src/tools/unicode/unicode.ts'
+import { convertUrl, parseQuery } from '../src/tools/url/url.ts'
 
 test('URL component, full URL, and form modes apply different escaping rules', () => {
   for (const format of ['component', 'url', 'form']) {

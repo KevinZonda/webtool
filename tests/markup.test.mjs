@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { convertMarkup } from '../src/markup.ts'
+import { convertMarkup } from '../src/tools/yaml/yaml.ts'
 
 test('JSON and YAML keep nested types, Unicode, integer precision and special keys', () => {
   const json = '{"__proto__":true,"items":["你好🌱","false","a\\nb",null,3.25,{"n":9007199254740993}]}'

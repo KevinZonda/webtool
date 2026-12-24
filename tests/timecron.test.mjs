@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { convertTime, parseCron } from '../src/timecron.ts'
+import { convertTime } from '../src/tools/time/time.ts'
+import { parseCron } from '../src/tools/cron/cron.ts'
 
 test('Unix seconds, milliseconds and ISO with offsets identify the same instant', () => {
   const zone = 'Asia/Shanghai'

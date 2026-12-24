@@ -1,8 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { hashData } from '../src/hash.ts'
-import { evaluateRegex } from '../src/regex.ts'
+import { hashData } from '../src/tools/hash/hash.ts'
+import { evaluateRegex } from '../src/tools/regex/regex.ts'
 
 test('digest UTF-8 text, empty and multi-chunk files against the platform implementation', async () => {
   for (const data of ['你好！\n😀', new Blob(), new Blob([new Uint8Array(1048576), 'a'])]) {

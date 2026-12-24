@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { formatJson } from '../src/json.ts'
-import { decodeJwt } from '../src/jwt.ts'
+import { formatJson } from '../src/utils/json.ts'
+import { decodeJwt } from '../src/tools/jwt/jwt.ts'
 
 test('JSON indentation matches standard formatting for strings, primitives and containers', () => {
   const values = [false, null, 12, 'a"b\\c\n, : [ ]', [[], {}, { a: true, b: ['中文😀', 2] }]]

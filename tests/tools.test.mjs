@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { encode, decode } from '../src/base64.ts'
-import { defaults, generate, groups, maxLength, minLength, similar } from '../src/password.ts'
+import { encode, decode } from '../src/utils/base64.ts'
+import { defaults, generate, groups, maxLength, minLength, similar } from '../src/tools/password/password.ts'
 
 test('every selected character class is represented, and only allowed characters occur', () => {
   for (let mask = 1; mask < 2 ** groups.length; mask++) {
