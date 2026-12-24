@@ -1,0 +1,243 @@
+:root {
+  --green: var(--govuk-success-colour);
+  --line: #d7dcda;
+  --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--govuk-text-colour);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+#root { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.container { width: min(960px, 100% - 80px); margin-inline: auto; }
+a, button { color: inherit; }
+button { background: none; border: 0; font: inherit; padding: 0; cursor: pointer; }
+button:disabled { cursor: default; opacity: .45; }
+button:focus-visible, a:focus-visible, .stepper input:focus-visible {
+  outline: 3px solid var(--govuk-focus-colour);
+  box-shadow: 0 0 0 5px black;
+  z-index: 1;
+}
+svg { flex: none; }
+header { background: #000; color: white; }
+.top, nav, .top a { display: flex; align-items: center; }
+.top { min-height: 68px; }
+.top a { text-decoration: none; }
+.brand { font-size: 28px; letter-spacing: -.9px; font-weight: 700; gap: 6px; margin-left: -5px; }
+nav { align-self: stretch; gap: 32px; margin-left: 62px; }
+nav a { height: 100%; gap: 9px; position: relative; font-size: 17px; color: #d1d4d3; }
+nav a[aria-current] { font-weight: 600; color: white; }
+nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  background: #62f1ac;
+  height: 4px;
+}
+nav a:hover, .github:hover { color: #62f1ac; }
+.github { margin-left: auto; gap: 4px; font-weight: 500; font-size: 16px; }
+
+main { flex: 1; padding-bottom: 72px; }
+.intro { display: flex; justify-content: space-between; align-items: center; padding: 38px 0 30px; }
+.intro h1 { margin: 0 0 12px; font-size: 42px; line-height: 1.2; letter-spacing: -.03em; }
+.intro p { font-size: 18px; color: var(--govuk-secondary-text-colour); margin: 0; line-height: 1.6; }
+.art { position: relative; width: 260px; display: grid; place-items: center; }
+.art::before {
+  content: "";
+  position: absolute;
+  inset: -4px -10px;
+  background: radial-gradient(#9cbbb0 1px, transparent 1.2px) center / 12px 12px;
+  mask-image: radial-gradient(ellipse, black 20%, transparent 74%);
+}
+.art img { position: relative; width: 218px; display: block; }
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 30px;
+  background: #eef9f4;
+  border-left: 5px solid var(--green);
+}
+.password-data { flex: 1; min-width: 0; }
+.password {
+  font: bold clamp(26px, 3.4vw, 36px)/1.28 var(--mono);
+  letter-spacing: .035em;
+  overflow-wrap: anywhere;
+  user-select: all;
+  font-variant-ligatures: none;
+}
+.digit { color: #135ca5; }
+.symbol { color: #a53265; }
+.metadata, .strength, .meter, .actions, .actions button, .stepper, .stepper button, .swap {
+  display: flex;
+  align-items: center;
+}
+.metadata { margin-top: 14px; gap: 14px; font-size: 15px; color: #48554f; }
+.strength {
+  gap: 10px;
+  font-weight: 600;
+  color: var(--green);
+}
+.strength::after { content: ""; margin-left: 4px; height: 14px; border-right: 1px solid #b7cbc2; }
+.level-1 { color: var(--govuk-error-colour); }
+.level-2 { color: #935900; }
+.meter { gap: 3px; }
+.meter i { width: 17px; height: 7px; background: #cfdfd7; }
+.meter .filled { background: currentColor; }
+.actions { gap: 6px; }
+.actions > button, .swap { justify-content: center; height: 44px; width: 44px; }
+.actions > button:hover, .swap:hover { background: #d7ede1; }
+.actions .copy { margin-left: 13px; }
+.copy { position: relative; }
+.copy .govuk-button {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  min-width: 142px;
+  min-height: 46px;
+  padding-inline: 18px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+}
+.copy-error { position: absolute; right: 0; top: calc(100% + 5px); white-space: nowrap; font-size: 14px; color: var(--govuk-error-colour); }
+
+.section-heading, .section-heading .govuk-link, footer .container, footer span, footer .govuk-link {
+  display: flex;
+  align-items: center;
+}
+.section-heading {
+  margin-top: 46px;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--govuk-text-colour);
+  padding-bottom: 16px;
+}
+.section-heading h2 { margin: 0; font-size: 25px; }
+.section-heading .govuk-link { font-size: 16px; gap: 6px; text-underline-offset: 4px; }
+.setting {
+  --label-width: 158px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.length { display: grid; grid-template-columns: var(--label-width) 1fr auto; align-items: center; }
+.length label, .setting .govuk-fieldset__legend { font-weight: 600; font-size: 18px; }
+.range { display: flex; gap: 18px; align-items: center; margin-right: 36px; color: #535956; font-variant-numeric: tabular-nums; }
+.range .kvzd-design-slider { padding: 0; --govuk-brand-colour: var(--green); --govuk-border-colour: #dce1df; }
+.range .kvzd-design-slider__input { pointer-events: auto; }
+.stepper { border: 2px solid currentColor; }
+.stepper button { width: 38px; height: 38px; justify-content: center; }
+.stepper button:enabled:hover { background: #eee; }
+.stepper input {
+  appearance: textfield;
+  border: 1px solid var(--line);
+  border-block: none;
+  border-radius: 0;
+  height: 38px;
+  width: 54px;
+  font: 600 18px var(--mono);
+  text-align: center;
+}
+.stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { appearance: none; }
+.setting .govuk-form-group { margin: 0; }
+.setting .govuk-fieldset__legend { float: left; width: var(--label-width); margin: 0; line-height: 44px; }
+.setting .govuk-checkboxes { display: flex; justify-content: space-between; flex-wrap: wrap; }
+.setting .govuk-checkboxes__item { flex-wrap: nowrap; margin: 0; }
+.setting .govuk-checkboxes__input { flex-shrink: 0; }
+.setting .govuk-checkboxes__label { font-size: 17px; line-height: 24px; padding-right: 0; max-width: none; }
+.setting code { font: 15px var(--mono); color: #5c6460; margin-left: 4px; white-space: nowrap; }
+.warning { font-size: 16px; color: var(--govuk-error-colour); margin: 0; }
+.setting .warning { margin-left: var(--label-width); }
+
+.codec-heading { margin: 0; }
+.mode { display: flex; }
+.mode button { border: 2px solid; padding: 8px 26px; font-weight: 600; font-size: 17px; }
+.mode button + button { border-left: 0; }
+.mode button:hover { background: #eee; }
+.mode button[aria-pressed=true] { background: var(--govuk-text-colour); color: white; border-color: var(--govuk-text-colour); }
+.editors { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin: 28px 0 20px; }
+.editors .govuk-form-group { min-width: 0; margin: 0; }
+.editors .govuk-label { margin-bottom: 12px; font-size: 18px; }
+.editors textarea {
+  padding: 14px;
+  margin: 0;
+  font: 17px/1.55 var(--mono);
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+.editors textarea[readonly] { background: #eef9f4; border-color: var(--green); }
+.editors textarea[aria-invalid=true] { border-color: var(--govuk-error-colour); }
+.codec-bottom { display: flex; align-items: center; gap: 12px; }
+.codec-bottom .copy { margin-left: auto; }
+
+footer { border-top: 1px solid var(--line); background: #f6f7f7; }
+footer .container { justify-content: space-between; padding: 26px 0; gap: 16px; }
+footer span, footer .govuk-link { font-size: 15px; gap: 7px; color: var(--govuk-secondary-text-colour); }
+footer span svg { color: var(--green); }
+footer .govuk-link { gap: 3px; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .container { width: calc(100% - 56px); }
+  .setting { --label-width: 124px; }
+  .result { padding: 26px 22px; gap: 12px; }
+  .password { font-size: 2.95vw; }
+  .art { width: 200px; }
+  .art img { width: 180px; }
+  .actions { gap: 0; }
+  .actions .copy { margin-left: 6px; }
+  .range { margin-right: 20px; }
+  nav { margin-left: 38px; gap: 22px; }
+}
+@media (max-width: 760px) {
+  .container { width: calc(100% - 40px); }
+  .top { flex-wrap: wrap; padding-top: 10px; }
+  .brand { font-size: 25px; }
+  nav { order: 3; flex-basis: 100%; margin-left: 0; gap: 26px; height: 52px; }
+  nav a { font-size: 16px; gap: 6px; }
+  .intro { padding: 32px 0 24px; }
+  .intro h1 { font-size: 32px; margin-bottom: 8px; }
+  .intro p { font-size: 16px; }
+  .art { width: 132px; }
+  .art img { width: 132px; }
+  .result { display: block; padding: 24px 20px; }
+  .password { font-size: clamp(19px, 5.35vw, 30px); }
+  .actions { margin-top: 24px; gap: 10px; }
+  .actions .copy { margin-left: auto; }
+  .section-heading { margin-top: 34px; padding-bottom: 12px; }
+  .section-heading h2 { font-size: 22px; }
+  .setting { padding: 16px 0; }
+  .length { grid-template-columns: 1fr auto; row-gap: 16px; }
+  .range { grid-row: 2; grid-column: 1 / -1; margin: 0; }
+  .setting .govuk-fieldset__legend { float: none; width: auto; line-height: 1.5; margin-bottom: 8px; }
+  .setting .govuk-checkboxes { display: grid; grid-template-columns: 1fr 1fr; }
+  .setting .govuk-checkboxes > :only-child { grid-column: 1 / -1; }
+  .setting .govuk-checkboxes__label { font-size: 16px; }
+  .setting code { font-size: 14px; }
+  .setting .warning { margin-left: 0; }
+  main { padding-bottom: 48px; }
+  .codec-heading { margin-top: 0; }
+  .editors { grid-template-columns: 1fr; gap: 4px; margin-top: 22px; }
+  .editors textarea { height: 168px; font-size: 16px; }
+  .swap { justify-self: center; transform: rotate(90deg); }
+}
+@media (max-width: 520px) {
+  .intro { position: relative; }
+  .intro h1 { font-size: 29px; }
+  .intro p { font-size: 15px; }
+  .art { position: absolute; right: 0; top: 10px; width: 92px; }
+  .art img { width: 98px; }
+  .art::before { background-size: 8px 8px; inset: 0 -4px; }
+  .copy .govuk-button { min-width: 126px; padding-inline: 10px; }
+  .result { padding-inline: 16px; }
+  .setting code { margin-left: 1px; }
+  footer .container { flex-direction: column; align-items: start; padding: 20px 0; gap: 12px; }
+}
+@media (max-width: 370px) {
+  .container { width: calc(100% - 32px); }
+  .art { display: none; }
+  .setting .govuk-checkboxes { grid-template-columns: 1fr; }
+  nav { gap: 16px; }
+  nav a { font-size: 15px; }
+}
