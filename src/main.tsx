@@ -45,9 +45,6 @@ function App() {
               </a>
             )}
           </nav>
-          <a className="github" href="https://github.com/KevinZonda/webtool" target="_blank" rel="noreferrer">
-            GitHub <ArrowUpRight size={17} />
-          </a>
         </div>
       </header>
       <main className="container">
@@ -67,8 +64,8 @@ function App() {
       <footer>
         <div className="container">
           <span><ShieldCheck size={19} />所有数据仅在浏览器本地处理</span>
-          <Link href="https://design.kevinzonda.com/" noVisitedState anchorProps={{ target: '_blank', rel: 'noreferrer' }}>
-            KevinZonda Design <ArrowUpRight size={15} />
+          <Link href="https://github.com/KevinZonda/webtool" noVisitedState anchorProps={{ target: '_blank', rel: 'noreferrer' }}>
+            GitHub <ArrowUpRight size={15} />
           </Link>
         </div>
       </footer>

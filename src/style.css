@@ -35,8 +35,7 @@ nav a[aria-current]::after {
   background: #62f1ac;
   height: 4px;
 }
-nav a:hover, .github:hover { color: #62f1ac; }
-.github { margin-left: auto; gap: 4px; font-weight: 500; font-size: 16px; }
+nav a:hover { color: #62f1ac; }
 
 main { flex: 1; padding-bottom: 72px; }
 .intro { display: flex; justify-content: space-between; align-items: center; padding: 38px 0 30px; }
@@ -281,7 +280,7 @@ footer .govuk-link { gap: 3px; text-underline-offset: 3px; }
   .copy .govuk-button { min-width: 126px; padding-inline: 10px; }
   .result { padding-inline: 16px; }
   .setting code { margin-left: 1px; }
-  footer .container { flex-direction: column; align-items: start; padding: 20px 0; gap: 12px; }
+  footer .container { padding: 20px 0; gap: 12px; }
 }
 @media (max-width: 370px) {
   .container { width: calc(100% - 32px); }
