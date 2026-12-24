@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 36" shape-rendering="crispEdges">
+  <defs>
+    <path id="sheet" d="M0 0H13V2H15V4H17V23H0Z"/>
+    <g id="paper">
+      <g stroke="#071d17" stroke-width="2">
+        <use href="#sheet" y="2" fill="#071d17"/>
+        <use href="#sheet" y="1" fill="#129268"/>
+        <use href="#sheet" fill="#45dd9a" paint-order="stroke"/>
+      </g>
+      <path fill="#a1ffcc" d="M0 0H13V1H1V23H0Z M12 1H13V2H15V4H17V5H12Z"/>
+      <path fill="#071d17" d="M11 0H12V5H17V6H11Z M3 4H8V6H3Z M3 18H14V20H3Z"/>
+    </g>
+  </defs>
+  <use href="#paper" x="14" y="3"/>
+  <use href="#paper" x="35" y="7"/>
+  <path fill="#071d17" d="M18 14H27V17H18Z M42 15H45V18H48V21H45V24H42V21H39V18H42Z"/>
+  <path fill="#071d17" d="M7 13H8V16H9V17H12V18H9V19H8V22H7V19H6V18H3V17H6V16H7Z M56 3H57V5H58V6H60V7H58V8H57V10H56V8H55V7H53V6H55V5H56Z"/>
+  <path fill="#159c69" d="M57 21H58V23H60V24H58V26H57V24H55V23H57Z M25 30H26V32H28V33H26V35H25V33H23V32H25Z M9 6H11V8H9Z"/>
+</svg>

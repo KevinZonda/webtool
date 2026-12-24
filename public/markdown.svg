@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 36" shape-rendering="crispEdges">
+  <defs>
+    <path id="slate" d="M15 5H51V7H53V27H51V29H15V27H13V7H15Z"/>
+  </defs>
+  <g stroke="#071d17" stroke-width="2">
+    <use href="#slate" y="2" fill="#071d17"/>
+    <use href="#slate" y="1" fill="#129268"/>
+    <use href="#slate" fill="#45dd9a" paint-order="stroke"/>
+  </g>
+  <path fill="#a1ffcc" d="M15 5H51V7H15V27H13V7H15Z"/>
+  <path fill="#129268" d="M51 7H53V27H51V29H15V27H51Z"/>
+  <path fill="#071d17" d="M18 10H22V12H24V14H26V12H28V10H32V24H28V16H27V18H26V20H24V18H23V16H22V24H18Z M39 10H44V17H48V19H46V21H44V23H43V24H40V23H39V21H37V19H35V17H39Z"/>
+  <path fill="#071d17" d="M7 2H8V5H9V6H12V7H9V8H8V11H7V8H6V7H3V6H6V5H7Z M58 23H59V25H60V26H62V27H60V28H59V30H58V28H57V27H55V26H57V25H58Z"/>
+  <path fill="#159c69" d="M58 8H59V10H61V11H59V13H58V11H56V10H58Z M8 25H9V27H11V28H9V30H8V28H6V27H8Z M6 17H8V19H6Z"/>
+</svg>

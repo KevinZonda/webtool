@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 36" shape-rendering="crispEdges">
+  <defs>
+    <g id="monitor">
+      <path fill="#071d17" d="M1 0H15V1H16V10H15V11H10V12H13V14H3V12H6V11H1V10H0V1H1Z"/>
+      <path fill="#45dd9a" d="M1 1H15V9H1Z"/>
+      <path fill="#129268" d="M14 1H15V9H1V8H14Z"/>
+      <path fill="#a1ffcc" d="M1 1H14V2H2V8H1Z"/>
+      <path fill="#fff" d="M4 3H6V4H5V5H4V6H3V4H4Z M7 4H8V5H7V6H6V5H7Z"/>
+      <path fill="#129268" d="M11 5H13V7H11Z"/>
+    </g>
+  </defs>
+  <path fill="#071d17" d="M32 14H34V16H47V22H45V18H21V22H19V16H32Z"/>
+  <use href="#monitor" x="25" y="1"/>
+  <use href="#monitor" x="12" y="21"/>
+  <use href="#monitor" x="38" y="21"/>
+  <path fill="#071d17" d="M13 4H14V7H15V8H18V9H15V10H14V13H13V10H12V9H9V8H12V7H13Z M55 9H56V11H57V12H59V13H57V14H56V16H55V14H54V13H52V12H54V11H55Z"/>
+  <path fill="#159c69" d="M48 3H49V5H51V6H49V8H48V6H46V5H48Z M31 26H32V28H34V29H32V31H31V29H29V28H31Z M7 19H9V21H7Z M58 26H60V28H58Z"/>
+</svg>

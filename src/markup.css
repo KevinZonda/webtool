@@ -1,0 +1,29 @@
+.wt-markup-preview iframe, .wt-markup-empty {
+  display: block;
+  width: 100%;
+  height: calc(13 * 1.55 * 17px + 32px);
+  border: 2px solid var(--green);
+}
+.wt-markup-empty {
+  color: var(--govuk-secondary-text-colour);
+  padding: 14px;
+  background: #eef9f4;
+  font-size: 17px;
+}
+.wt-markup-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; }
+.wt-markup-actions > .govuk-button {
+  margin: 0;
+  width: auto;
+  min-height: 46px;
+  font-size: 17px;
+}
+.wt-markup-note { color: var(--govuk-secondary-text-colour); font-size: 15px; margin: 22px 0 0; }
+@media (max-width: 760px) {
+  .wt-markup-preview iframe, .wt-markup-empty { height: 240px; }
+  .wt-markup .mode button { font-size: 14px; padding: 9px 8px; }
+  .wt-markup .section-heading { gap: 8px; flex-wrap: wrap; }
+  .wt-markup .copy .govuk-button, .wt-markup-actions > .govuk-button { font-size: 15px; }
+}
+@media (max-width: 360px) {
+  .wt-markup .mode button { font-size: 13px; padding-inline: 5px; }
+}

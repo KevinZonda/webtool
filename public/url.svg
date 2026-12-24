@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 36" shape-rendering="crispEdges">
+  <defs>
+    <path id="link" d="M13 9H29V10H31V12H33V14H34V20H33V22H31V24H29V25H13V24H11V22H9V20H8V14H9V12H11V10H13Z M14 14V15H13V19H14V20H28V19H29V15H28V14Z" fill-rule="evenodd"/>
+    <g id="chain">
+      <use href="#link"/>
+      <use href="#link" x="24"/>
+      <path d="M23 15H43V16H44V18H43V19H23V18H22V16H23Z"/>
+    </g>
+    <path id="gleam" d="M13 9H29V10H31V11H14V12H12V14H10V17H8V14H9V12H11V10H13Z M14 20H22V21H14Z"/>
+  </defs>
+  <g stroke="#071d17" stroke-width="2">
+    <use href="#chain" y="2" fill="#071d17"/>
+    <use href="#chain" y="1" fill="#129268"/>
+    <use href="#chain" fill="#45dd9a" paint-order="stroke"/>
+  </g>
+  <path fill="#a1ffcc" d="M23 15H43V16H23Z"/>
+  <use href="#gleam" fill="#a1ffcc"/>
+  <use href="#gleam" x="24" fill="#a1ffcc"/>
+  <path fill="#071d17" d="M37 1H38V3H39V4H41V5H39V6H38V8H37V6H36V5H34V4H36V3H37Z M16 28H17V30H18V31H20V32H18V33H17V35H16V33H15V32H13V31H15V30H16Z M58 5H60V7H58Z"/>
+  <path fill="#159c69" d="M10 2H11V4H13V5H11V7H10V5H8V4H10Z M51 29H52V31H54V32H52V34H51V32H49V31H51Z M31 30H33V32H31Z"/>
+</svg>

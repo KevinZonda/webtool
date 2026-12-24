@@ -1,0 +1,34 @@
+/* Shared form layout for tools that combine native controls and design components. */
+.tool-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.tool-grid > *, .tool-bar > * { min-width: 0; }
+.tool-field { display: grid; min-width: 0; gap: 9px; font-weight: 600; font-size: 17px; }
+.tool-field :where(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select) {
+  background: white;
+  border: 2px solid currentColor;
+  border-radius: 0;
+  color: var(--govuk-text-colour);
+  padding: 8px 10px;
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  font: 400 16px/1.45 var(--mono);
+}
+.tool-field :where(select, input[type="file"]) { font-family: inherit; }
+.tool-field :where(textarea) { resize: vertical; overflow-wrap: anywhere; tab-size: 4; }
+.tool-field :where(input, textarea, select):focus-visible {
+  outline: 3px solid var(--govuk-focus-colour);
+  box-shadow: inset 0 0 0 2px;
+}
+.tool-field :where([aria-invalid="true"]) { border-color: var(--govuk-error-colour); }
+.tool-field :where([readonly]) { border-color: var(--green); background: #eef9f4; }
+.tool-output { border-left: 5px solid var(--green); background: #eef9f4; padding: 22px 24px; overflow-wrap: anywhere; }
+.utility :where(.govuk-button, .govuk-form-group) { margin-bottom: 0; }
+.utility :where(.section-heading) { flex-wrap: wrap; gap: 12px; }
+.utility :where(.govuk-button) { width: auto; font-size: 16px; min-height: 42px; }
+.utility :where(.warning) { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .tool-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .tool-output { padding: 18px 16px; }
+  .tool-field { font-size: 16px; }
+}
