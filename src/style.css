@@ -24,9 +24,9 @@ header { background: #000; color: white; }
 .top { min-height: 68px; }
 .top a { text-decoration: none; }
 .brand { font-size: 28px; letter-spacing: -.9px; font-weight: 700; gap: 6px; margin-left: -5px; }
-nav { align-self: stretch; gap: 28px; margin-left: 48px; white-space: nowrap; }
+nav { align-self: stretch; gap: 22px; margin-left: 36px; white-space: nowrap; }
 nav .short { display: none; }
-nav a { height: 100%; gap: 9px; position: relative; font-size: 17px; color: #d1d4d3; }
+nav a { height: 100%; gap: 7px; position: relative; font-size: 16px; color: #d1d4d3; }
 nav a[aria-current] { font-weight: 600; color: white; }
 nav a[aria-current]::after {
   content: "";
@@ -152,6 +152,28 @@ main { flex: 1; padding-bottom: 72px; }
 .warning { font-size: 16px; color: var(--govuk-error-colour); margin: 0; }
 .setting .warning { margin-left: var(--label-width); }
 
+.id-data { flex: 1; min-width: 0; }
+.single-id {
+  display: block;
+  font: 600 clamp(19px, 2.45vw, 27px)/1.35 var(--mono);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.id-list {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  resize: vertical;
+  border: none;
+  font: 16px/1.6 var(--mono);
+}
+.id-list:focus-visible { outline: 3px solid var(--govuk-focus-colour); }
+.id-result .metadata strong { color: var(--green); }
+.id-type { display: grid; grid-template-columns: var(--label-width) 1fr; align-items: center; }
+.id-type > span { font-size: 18px; font-weight: 600; }
+.id-format .govuk-checkboxes { justify-content: flex-start; gap: 48px; }
+
 .codec-heading { margin: 0; }
 .mode { display: flex; }
 .mode button { border: 2px solid; padding: 8px 26px; font-weight: 600; font-size: 17px; }
@@ -192,9 +214,10 @@ footer span, footer .govuk-link { font-size: 15px; gap: 7px; color: var(--govuk-
 footer span svg { color: var(--green); }
 footer .govuk-link { gap: 3px; text-underline-offset: 3px; }
 
-@media (max-width: 960px) {
-  nav { margin-left: 28px; gap: 20px; }
-  nav a { font-size: 16px; gap: 6px; }
+@media (max-width: 1030px) {
+  .top { flex-wrap: wrap; padding-top: 10px; }
+  .brand { font-size: 25px; }
+  nav { order: 3; flex-basis: 100%; margin-left: 0; gap: 26px; height: 52px; }
 }
 @media (max-width: 900px) {
   .container { width: calc(100% - 56px); }
@@ -207,11 +230,6 @@ footer .govuk-link { gap: 3px; text-underline-offset: 3px; }
   .actions .copy { margin-left: 6px; }
   .range { margin-right: 20px; }
 }
-@media (max-width: 850px) {
-  .top { flex-wrap: wrap; padding-top: 10px; }
-  .brand { font-size: 25px; }
-  nav { order: 3; flex-basis: 100%; margin-left: 0; gap: 26px; height: 52px; }
-}
 @media (max-width: 760px) {
   .container { width: calc(100% - 40px); }
   .intro { padding: 32px 0 24px; }
@@ -219,6 +237,11 @@ footer .govuk-link { gap: 3px; text-underline-offset: 3px; }
   .intro p { font-size: 16px; }
   .art { width: 132px; }
   .art img { width: 132px; }
+  .id-type { grid-template-columns: 1fr; gap: 14px; }
+  .id-type .mode button { flex: 1; padding-inline: 4px; font-size: 15px; }
+  .id-format .govuk-checkboxes { gap: 0; }
+  .single-id { font-size: clamp(16px, 3.85vw, 24px); }
+  .id-list { font-size: 15px; }
   .result { display: block; padding: 24px 20px; }
   .password { font-size: clamp(19px, 5.35vw, 30px); }
   .actions { margin-top: 24px; gap: 10px; }
@@ -241,8 +264,6 @@ footer .govuk-link { gap: 3px; text-underline-offset: 3px; }
   .claims div { grid-template-columns: 1fr; gap: 6px; }
   .editors textarea { height: 168px; font-size: 16px; }
   .swap { justify-self: center; transform: rotate(90deg); }
-}
-@media (max-width: 630px) {
   nav { gap: 0; justify-content: space-between; height: 64px; }
   nav a { flex: 1; flex-direction: column; justify-content: center; gap: 4px; font-size: 14px; }
   nav a span { display: none; }

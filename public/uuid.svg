@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 36" shape-rendering="crispEdges">
+  <defs>
+    <path id="face" d="M3 0H18V1H20V3H21V18H20V20H18V21H3V20H1V18H0V3H1V1H3Z"/>
+    <g id="die">
+      <g stroke="#071d17" stroke-width="2">
+        <use href="#face" y="2" fill="#071d17"/>
+        <use href="#face" y="1" fill="#129268"/>
+        <use href="#face" fill="#45dd9a" paint-order="stroke"/>
+      </g>
+      <path fill="#a1ffcc" d="M3 0H18V1H20V2H3V3H2V18H0V3H1V1H3Z"/>
+      <path fill="#129268" d="M20 3H21V18H20V20H18V21H3V20H17V19H19V17H20Z"/>
+    </g>
+  </defs>
+  <use href="#die" x="29" y="2"/>
+  <path fill="#071d17" d="M33 6H37V10H33ZM38 11H42V15H38ZM43 16H47V20H43Z"/>
+  <use href="#die" x="16" y="11"/>
+  <path fill="#071d17" d="M20 15H24V19H20ZM29 15H33V19H29ZM20 24H24V28H20ZM29 24H33V28H29ZM25 20H28V23H25Z"/>
+  <path fill="#071d17" d="M16 1H17V4H18V5H21V6H18V7H17V10H16V7H15V6H12V5H15V4H16Z M53 23H54V25H55V26H57V27H55V28H54V30H53V28H52V27H50V26H52V25H53Z"/>
+  <path fill="#159c69" d="M56 8H57V10H59V11H57V13H56V11H54V10H56Z M8 21H9V23H11V24H9V26H8V24H6V23H8Z M43 30H45V32H43Z"/>
+</svg>

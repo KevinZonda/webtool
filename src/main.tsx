@@ -1,11 +1,12 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { H1, Link, Paragraph } from '@kevinzonda/design'
-import { ArrowUpRight, Braces, CodeXml, Fingerprint, KeyRound, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Braces, CodeXml, Fingerprint, Hash, KeyRound, ShieldCheck } from 'lucide-react'
 import { PasswordTool } from './PasswordTool'
 import { Base64Tool } from './Base64Tool'
 import { JwtTool } from './JwtTool'
 import { JsonTool } from './JsonTool'
+import { UuidTool } from './UuidTool'
 import '@kevinzonda/design/style.css'
 import './style.css'
 
@@ -14,6 +15,7 @@ const tools = {
   base64: { name: 'Base64 编解码', short: 'Base64', icon: CodeXml, description: '在 UTF-8 文本和 Base64 字符串之间实时转换。' },
   jwt: { name: 'JWT 解码', short: 'JWT', icon: Fingerprint, description: '仅解码 JWT 头部与载荷，不验证签名。' },
   json: { name: 'JSON Prettier', short: 'JSON', icon: Braces, description: '格式化或压缩 JSON，保留数字精度。' },
+  uuid: { name: 'UUID 生成器', short: 'UUID', icon: Hash, description: '单个或批量生成 UUID v4、v7 和随机 ID。' },
 }
 
 function currentTool(): keyof typeof tools {
@@ -60,6 +62,7 @@ function App() {
         <div hidden={active !== 'base64'}><Base64Tool /></div>
         {active === 'jwt' && <JwtTool />}
         <div hidden={active !== 'json'}><JsonTool /></div>
+        <div hidden={active !== 'uuid'}><UuidTool /></div>
       </main>
       <footer>
         <div className="container">
